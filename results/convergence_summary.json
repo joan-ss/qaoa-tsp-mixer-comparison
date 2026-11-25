@@ -1,0 +1,146 @@
+[
+  {
+    "mixer": "XY",
+    "layers": 1,
+    "budget_per_start": 50,
+    "max_total": 200,
+    "energy_excess": 1.2694444183890232,
+    "p_opt": 0.09274837983023845,
+    "mean_actual_evaluations": 197
+  },
+  {
+    "mixer": "XY",
+    "layers": 1,
+    "budget_per_start": 100,
+    "max_total": 400,
+    "energy_excess": 1.2694443752470197,
+    "p_opt": 0.09274656085654663,
+    "mean_actual_evaluations": 236.7
+  },
+  {
+    "mixer": "XY",
+    "layers": 1,
+    "budget_per_start": 200,
+    "max_total": 800,
+    "energy_excess": 1.2694443752470197,
+    "p_opt": 0.09274656085654663,
+    "mean_actual_evaluations": 240.6
+  },
+  {
+    "mixer": "XY",
+    "layers": 1,
+    "budget_per_start": 300,
+    "max_total": 1200,
+    "energy_excess": 1.2694443752470197,
+    "p_opt": 0.09274656085654663,
+    "mean_actual_evaluations": 240.6
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 1,
+    "budget_per_start": 50,
+    "max_total": 200,
+    "energy_excess": 0.018091417005511624,
+    "p_opt": 0.60647691220525,
+    "mean_actual_evaluations": 200
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 1,
+    "budget_per_start": 100,
+    "max_total": 400,
+    "energy_excess": 0.01670863587092495,
+    "p_opt": 0.6234933728553976,
+    "mean_actual_evaluations": 400
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 1,
+    "budget_per_start": 200,
+    "max_total": 800,
+    "energy_excess": 0.016414577881711922,
+    "p_opt": 0.6265784888876835,
+    "mean_actual_evaluations": 765.4
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 1,
+    "budget_per_start": 300,
+    "max_total": 1200,
+    "energy_excess": 0.01641214375199218,
+    "p_opt": 0.6266788974286428,
+    "mean_actual_evaluations": 1025
+  },
+  {
+    "mixer": "XY",
+    "layers": 2,
+    "budget_per_start": 50,
+    "max_total": 200,
+    "energy_excess": 0.9337167422940844,
+    "p_opt": 0.1655729104319115,
+    "mean_actual_evaluations": 200
+  },
+  {
+    "mixer": "XY",
+    "layers": 2,
+    "budget_per_start": 100,
+    "max_total": 400,
+    "energy_excess": 0.9070264423030073,
+    "p_opt": 0.16588088820616928,
+    "mean_actual_evaluations": 398.7
+  },
+  {
+    "mixer": "XY",
+    "layers": 2,
+    "budget_per_start": 200,
+    "max_total": 800,
+    "energy_excess": 0.9010276919469806,
+    "p_opt": 0.16883658198607399,
+    "mean_actual_evaluations": 707.6
+  },
+  {
+    "mixer": "XY",
+    "layers": 2,
+    "budget_per_start": 300,
+    "max_total": 1200,
+    "energy_excess": 0.8904640912160215,
+    "p_opt": 0.17726929921520984,
+    "mean_actual_evaluations": 915.3
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 2,
+    "budget_per_start": 50,
+    "max_total": 200,
+    "energy_excess": 0.004398262856602142,
+    "p_opt": 0.9018117858876148,
+    "mean_actual_evaluations": 200
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 2,
+    "budget_per_start": 100,
+    "max_total": 400,
+    "energy_excess": 0.0033090387459758785,
+    "p_opt": 0.8972514100659584,
+    "mean_actual_evaluations": 400
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 2,
+    "budget_per_start": 200,
+    "max_total": 800,
+    "energy_excess": 0.0021292260065385983,
+    "p_opt": 0.9155587318047749,
+    "mean_actual_evaluations": 800
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 2,
+    "budget_per_start": 300,
+    "max_total": 1200,
+    "energy_excess": 0.0018222634360611112,
+    "p_opt": 0.9206515449818066,
+    "mean_actual_evaluations": 1199.2
+  }
+]

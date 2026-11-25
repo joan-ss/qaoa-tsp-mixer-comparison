@@ -1,0 +1,2637 @@
+{
+  "protocol": {
+    "seeds": [
+      44,
+      55,
+      66,
+      77,
+      88,
+      99,
+      110
+    ],
+    "starts": 4,
+    "maxeval": 300,
+    "tol": 1e-06,
+    "optimizer_seed": 11,
+    "output": "comparison_extended.json",
+    "read_results": null
+  },
+  "n": 4,
+  "layers": [
+    1,
+    2
+  ],
+  "angle_bounds": [
+    0,
+    6.283185307179586
+  ],
+  "rhobeg": 0.1,
+  "max_evaluations_per_configuration": 1200,
+  "note": "Different initial states; ideal statevectors; no gate-resource comparison.",
+  "results": [
+    {
+      "initial": {
+        "energy": 4.891969899994103,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 2.175355291382838,
+        "valid_relative_gap": 0.11310779766679313
+      },
+      "best": {
+        "energy": 4.475574812566642,
+        "p_valid": 0.2962851815692506,
+        "p_opt": 0.021124004008482477,
+        "valid_cost": 2.5118834831119,
+        "valid_relative_gap": 0.28530594655409636
+      },
+      "angles": [
+        4.3513619879517815,
+        1.0442062918710966
+      ],
+      "evaluations": 198,
+      "converged_runs": 4,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.3140223135407223,
+            4.5081962356644025
+          ],
+          "final_energy": 4.6533194948508925,
+          "evaluations": 48,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            4.351362586376107,
+            1.0442070930504315
+          ],
+          "final_energy": 4.475574812586056,
+          "evaluations": 42,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            0.3530458063557034,
+            2.9419953429691414
+          ],
+          "final_energy": 4.5143399617207205,
+          "evaluations": 55,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            1.6531114462531427,
+            4.853813234743859
+          ],
+          "final_energy": 4.626750873229814,
+          "evaluations": 53,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 44,
+      "layers": 1,
+      "mixer": "XY",
+      "optimum": 1.9543078360807842
+    },
+    {
+      "initial": {
+        "energy": 2.175355291382839,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 2.1753552913828385,
+        "valid_relative_gap": 0.11310779766679335
+      },
+      "best": {
+        "energy": 1.9722261090507955,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.6207834562658726,
+        "valid_cost": 1.972226109050795,
+        "valid_relative_gap": 0.00916860314388579
+      },
+      "angles": [
+        2.2719005363169917,
+        2.687989737898379
+      ],
+      "evaluations": 1030,
+      "converged_runs": 2,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            2.724434404471301,
+            4.608344329186699
+          ],
+          "final_energy": 2.168826973680307,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            4.03919474225643,
+            1.493991861459492
+          ],
+          "final_energy": 2.1707517321592675,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            2.27190123185353,
+            2.6879904563891053
+          ],
+          "final_energy": 1.9722261090511692,
+          "evaluations": 216,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            2.271891912541379,
+            5.829581507869905
+          ],
+          "final_energy": 1.9722261090581068,
+          "evaluations": 214,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 44,
+      "layers": 1,
+      "mixer": "Row-Swap",
+      "optimum": 1.9543078360807842
+    },
+    {
+      "initial": {
+        "energy": 4.891969899994103,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 2.175355291382838,
+        "valid_relative_gap": 0.11310779766679313
+      },
+      "best": {
+        "energy": 3.5012258190624763,
+        "p_valid": 0.5925628547858407,
+        "p_opt": 0.1863206506867315,
+        "valid_cost": 2.2218538263722665,
+        "valid_relative_gap": 0.13690063834980348
+      },
+      "angles": [
+        2.6305970115932897,
+        2.0233771705871924,
+        5.891543168691168,
+        3.8364324233486755
+      ],
+      "evaluations": 1003,
+      "converged_runs": 3,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            1.2600046611880307,
+            4.423819344596418,
+            4.727159534684057,
+            5.1828403814152
+          ],
+          "final_energy": 4.440271971176812,
+          "evaluations": 287,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            1.587067300133103,
+            1.4684543212289396,
+            0.430355265532275,
+            1.3989178847149855
+          ],
+          "final_energy": 4.205775050700476,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            4.559386071102017,
+            1.0975905574638511,
+            3.7984272911982084,
+            1.3124553880183936
+          ],
+          "final_energy": 4.217277463034447,
+          "evaluations": 185,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            2.6305970115932897,
+            2.0233771705871924,
+            5.891543168691168,
+            3.8364324233486755
+          ],
+          "final_energy": 3.5012258190624763,
+          "evaluations": 231,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 44,
+      "layers": 2,
+      "mixer": "XY",
+      "optimum": 1.9543078360807842
+    },
+    {
+      "initial": {
+        "energy": 2.175355291382839,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 2.1753552913828385,
+        "valid_relative_gap": 0.11310779766679335
+      },
+      "best": {
+        "energy": 1.95433809958219,
+        "p_valid": 1.000000000000001,
+        "p_opt": 0.9993606739660172,
+        "valid_cost": 1.9543380995821877,
+        "valid_relative_gap": 1.5485534492043485e-05
+      },
+      "angles": [
+        2.4585604011686804,
+        4.5978976217243375,
+        3.507165177684721,
+        5.762268784308218
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            2.4585604011686804,
+            4.5978976217243375,
+            3.507165177684721,
+            5.762268784308218
+          ],
+          "final_energy": 1.95433809958219,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            2.6188736679606404,
+            1.3818620206266474,
+            1.852646925703573,
+            1.2341949735395323
+          ],
+          "final_energy": 1.9637739606071591,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            4.59279950414514,
+            0.14897579719677803,
+            4.29527675120079,
+            0.5748581625093073
+          ],
+          "final_energy": 1.9802608925708227,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            2.3509935829491906,
+            2.6111011136668347,
+            5.468806362406539,
+            3.0585155944787967
+          ],
+          "final_energy": 1.9709375380035008,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 44,
+      "layers": 2,
+      "mixer": "Row-Swap",
+      "optimum": 1.9543078360807842
+    },
+    {
+      "initial": {
+        "energy": 4.9900648224921405,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 2.2729052108783447,
+        "valid_relative_gap": 0.09129558636950597
+      },
+      "best": {
+        "energy": 4.240393640373852,
+        "p_valid": 0.2990249330126189,
+        "p_opt": 0.01094083742242955,
+        "valid_cost": 2.4555711904501076,
+        "valid_relative_gap": 0.1789994537954127
+      },
+      "angles": [
+        3.4639552949315067,
+        4.36784577757563
+      ],
+      "evaluations": 229,
+      "converged_runs": 4,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.4639546168317294,
+            4.367846512545488
+          ],
+          "final_energy": 4.240393640381119,
+          "evaluations": 60,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            3.9301826169236684,
+            1.3925748496653223
+          ],
+          "final_energy": 4.739532821093758,
+          "evaluations": 58,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            0.3983248130227546,
+            2.9532467934241033
+          ],
+          "final_energy": 4.632776797777739,
+          "evaluations": 58,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            1.719532870364171,
+            4.863033702331658
+          ],
+          "final_energy": 4.6833202245775905,
+          "evaluations": 53,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 55,
+      "layers": 1,
+      "mixer": "XY",
+      "optimum": 2.0827585479748776
+    },
+    {
+      "initial": {
+        "energy": 2.272905210878345,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 2.2729052108783447,
+        "valid_relative_gap": 0.09129558636950597
+      },
+      "best": {
+        "energy": 2.13894170628418,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.5755513884501723,
+        "valid_cost": 2.1389417062841796,
+        "valid_relative_gap": 0.026975358408170003
+      },
+      "angles": [
+        3.579554929609261,
+        5.794678109985807
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.579554929609261,
+            5.794678109985807
+          ],
+          "final_energy": 2.13894170628418,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            3.579892193722733,
+            2.6530942667318254
+          ],
+          "final_energy": 2.1389417069455807,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            3.579247586567149,
+            2.653080442079299
+          ],
+          "final_energy": 2.1389417078840536,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            3.579141240395428,
+            5.794655762776645
+          ],
+          "final_energy": 2.1389417090060863,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 55,
+      "layers": 1,
+      "mixer": "Row-Swap",
+      "optimum": 2.0827585479748776
+    },
+    {
+      "initial": {
+        "energy": 4.9900648224921405,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 2.2729052108783447,
+        "valid_relative_gap": 0.09129558636950597
+      },
+      "best": {
+        "energy": 3.802580732205458,
+        "p_valid": 0.5311438758370677,
+        "p_opt": 0.11625922320666503,
+        "valid_cost": 2.3376977060135227,
+        "valid_relative_gap": 0.12240456690792567
+      },
+      "angles": [
+        1.4888083467298976,
+        3.9536666879482167,
+        4.347544046124629,
+        5.369795025208956
+      ],
+      "evaluations": 1015,
+      "converged_runs": 2,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            1.4888083467298976,
+            3.9536666879482167,
+            4.347544046124629,
+            5.369795025208956
+          ],
+          "final_energy": 3.802580732205458,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            1.597993393312918,
+            1.4762818053820683,
+            0.45624590475419485,
+            1.4132730361832333
+          ],
+          "final_energy": 4.299477721359656,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            4.658157989240348,
+            0.7610250394249248,
+            3.9696006100135612,
+            0.8995790392335189
+          ],
+          "final_energy": 3.914734269454303,
+          "evaluations": 231,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            2.1976605790185957,
+            2.8612566464996765,
+            5.1008232087726135,
+            3.5884922531201084
+          ],
+          "final_energy": 4.354707410344472,
+          "evaluations": 184,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 55,
+      "layers": 2,
+      "mixer": "XY",
+      "optimum": 2.0827585479748776
+    },
+    {
+      "initial": {
+        "energy": 2.272905210878345,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 2.2729052108783447,
+        "valid_relative_gap": 0.09129558636950597
+      },
+      "best": {
+        "energy": 2.084209945305795,
+        "p_valid": 0.9999999999999999,
+        "p_opt": 0.9965478577942105,
+        "valid_cost": 2.0842099453057954,
+        "valid_relative_gap": 0.0006968629812269533
+      },
+      "angles": [
+        4.930830398922543,
+        0.537147013148043,
+        0.524991116137364,
+        1.6794258080058788
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            3.2923168621241614,
+            4.218184535907704,
+            6.122329448724172,
+            5.097423568173377
+          ],
+          "final_energy": 2.098850088486803,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            4.930830398922543,
+            0.537147013148043,
+            0.524991116137364,
+            1.6794258080058788
+          ],
+          "final_energy": 2.084209945305795,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            5.032472091155311,
+            0.5998852426265071,
+            3.2187915737004573,
+            1.610873683807962
+          ],
+          "final_energy": 2.0861013864656455,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            3.3187506289735795,
+            2.2116271847862676,
+            6.052981546362026,
+            2.747831517633818
+          ],
+          "final_energy": 2.0944636724216363,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 55,
+      "layers": 2,
+      "mixer": "Row-Swap",
+      "optimum": 2.0827585479748776
+    },
+    {
+      "initial": {
+        "energy": 3.653514679653061,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 1.5973383212267755,
+        "valid_relative_gap": 0.1403521834643493
+      },
+      "best": {
+        "energy": 3.062688635639683,
+        "p_valid": 0.32883984883146505,
+        "p_opt": 0.1711417059283848,
+        "valid_cost": 1.4919843909681942,
+        "valid_relative_gap": 0.06513919770523069
+      },
+      "angles": [
+        3.6009845119298274,
+        1.2932953326309333
+      ],
+      "evaluations": 244,
+      "converged_runs": 4,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            2.9136035211901103,
+            4.624437518747539
+          ],
+          "final_energy": 3.575526003373207,
+          "evaluations": 72,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            3.6009845119298274,
+            1.2932953326309333
+          ],
+          "final_energy": 3.062688635639683,
+          "evaluations": 54,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            0.48000962530140495,
+            2.947776176471096
+          ],
+          "final_energy": 3.380723745226692,
+          "evaluations": 64,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            2.2131233353852178,
+            4.8383628551683255
+          ],
+          "final_energy": 3.5001355841571202,
+          "evaluations": 54,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 66,
+      "layers": 1,
+      "mixer": "XY",
+      "optimum": 1.4007412309889378
+    },
+    {
+      "initial": {
+        "energy": 1.597338321226776,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 1.5973383212267755,
+        "valid_relative_gap": 0.1403521834643493
+      },
+      "best": {
+        "energy": 1.4477972003851076,
+        "p_valid": 1.0000000000000004,
+        "p_opt": 0.5122567132321032,
+        "valid_cost": 1.447797200385107,
+        "valid_relative_gap": 0.0335936205454217
+      },
+      "angles": [
+        2.9655114230721766,
+        2.6769186012457165
+      ],
+      "evaluations": 1199,
+      "converged_runs": 1,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            2.965487533939533,
+            5.81851036906538
+          ],
+          "final_energy": 1.447797200408333,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            2.965604742453608,
+            2.6769223492106566
+          ],
+          "final_energy": 1.4477972004942474,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            2.965511826203952,
+            2.6769195163876573
+          ],
+          "final_energy": 1.4477972003858146,
+          "evaluations": 299,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            2.965479257588979,
+            5.818509149575161
+          ],
+          "final_energy": 1.4477972004214268,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 66,
+      "layers": 1,
+      "mixer": "Row-Swap",
+      "optimum": 1.4007412309889378
+    },
+    {
+      "initial": {
+        "energy": 3.653514679653061,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 1.5973383212267755,
+        "valid_relative_gap": 0.1403521834643493
+      },
+      "best": {
+        "energy": 2.4900106055387963,
+        "p_valid": 0.6014384354832661,
+        "p_opt": 0.285480696978607,
+        "valid_cost": 1.4869975774334045,
+        "valid_relative_gap": 0.061579072948091174
+      },
+      "angles": [
+        5.137736748412365,
+        0.3432767297444234,
+        2.9408092906576053,
+        1.4964165658028437
+      ],
+      "evaluations": 1198,
+      "converged_runs": 1,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            1.5897298830324398,
+            4.522472714636825,
+            4.650857694537766,
+            5.074187838605992
+          ],
+          "final_energy": 3.1003633541522064,
+          "evaluations": 298,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            1.3143613967955068,
+            1.6179551608064746,
+            1.4455186050158748,
+            1.399044863849261
+          ],
+          "final_energy": 3.1551758126787823,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            5.137736748412365,
+            0.3432767297444234,
+            2.9408092906576053,
+            1.4964165658028437
+          ],
+          "final_energy": 2.4900106055387963,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            1.7687939954634853,
+            3.0122175994049627,
+            5.124780483689783,
+            3.5604567478731557
+          ],
+          "final_energy": 2.755594005974648,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 66,
+      "layers": 2,
+      "mixer": "XY",
+      "optimum": 1.4007412309889378
+    },
+    {
+      "initial": {
+        "energy": 1.597338321226776,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 1.5973383212267755,
+        "valid_relative_gap": 0.1403521834643493
+      },
+      "best": {
+        "energy": 1.401431609564965,
+        "p_valid": 1.0000000000000009,
+        "p_opt": 0.994977696864225,
+        "valid_cost": 1.4014316095649637,
+        "valid_relative_gap": 0.0004928666057317788
+      },
+      "angles": [
+        4.354972523755334,
+        1.2170413497651704,
+        0.00030314111444509965,
+        1.186238909065483
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            3.3490979064379,
+            4.190095634611296,
+            5.31908984065389,
+            5.053857049010161
+          ],
+          "final_energy": 1.405778830935533,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            4.362307008152002,
+            1.2162570017991536,
+            -2.28355154019798e-19,
+            1.1887883033135798
+          ],
+          "final_energy": 1.4014229326327339,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            5.291022711504845,
+            0.7213893605712387,
+            3.4902528401218937,
+            1.4606990860174602
+          ],
+          "final_energy": 1.4045856984504408,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            3.1659532332069498,
+            2.201691126792662,
+            5.438366195633046,
+            2.7253748569606993
+          ],
+          "final_energy": 1.4118431620631817,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 66,
+      "layers": 2,
+      "mixer": "Row-Swap",
+      "optimum": 1.4007412309889378
+    },
+    {
+      "initial": {
+        "energy": 4.743194811545594,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 2.0227545099534807,
+        "valid_relative_gap": 0.10916360517894708
+      },
+      "best": {
+        "energy": 4.353815900463306,
+        "p_valid": 0.24722043996740373,
+        "p_opt": 0.08561593127277015,
+        "valid_cost": 2.015414541861616,
+        "valid_relative_gap": 0.1051387838619704
+      },
+      "angles": [
+        0.31425473987487834,
+        2.9366443249295906
+      ],
+      "evaluations": 214,
+      "converged_runs": 4,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.3573678304229215,
+            4.549801663929808
+          ],
+          "final_energy": 4.473862100854037,
+          "evaluations": 62,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            4.415568641691833,
+            1.0960064453186515
+          ],
+          "final_energy": 4.6365495046195395,
+          "evaluations": 39,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            0.3142551830628257,
+            2.9366434285008745
+          ],
+          "final_energy": 4.353815900478799,
+          "evaluations": 50,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            1.5955456041997977,
+            4.801558397809482
+          ],
+          "final_energy": 4.620860511155403,
+          "evaluations": 63,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 77,
+      "layers": 1,
+      "mixer": "XY",
+      "optimum": 1.8236755159552314
+    },
+    {
+      "initial": {
+        "energy": 2.0227545099534816,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 2.022754509953481,
+        "valid_relative_gap": 0.1091636051789473
+      },
+      "best": {
+        "energy": 1.8563119794189054,
+        "p_valid": 1.0,
+        "p_opt": 0.7645236963029489,
+        "valid_cost": 1.8563119794189054,
+        "valid_relative_gap": 0.01789598159219641
+      },
+      "angles": [
+        3.58545759175263,
+        5.770611285579523
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.58545759175263,
+            5.770611285579523
+          ],
+          "final_energy": 1.8563119794189054,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            3.5855472512304902,
+            2.629020416054098
+          ],
+          "final_energy": 1.856311979442134,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            3.585457609781015,
+            2.629019650800436
+          ],
+          "final_energy": 1.8563119794193852,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            3.5854310770101296,
+            5.77061124689063
+          ],
+          "final_energy": 1.8563119794592406,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 77,
+      "layers": 1,
+      "mixer": "Row-Swap",
+      "optimum": 1.8236755159552314
+    },
+    {
+      "initial": {
+        "energy": 4.743194811545594,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 2.0227545099534807,
+        "valid_relative_gap": 0.10916360517894708
+      },
+      "best": {
+        "energy": 3.6167282833639303,
+        "p_valid": 0.40815431877526026,
+        "p_opt": 0.15119810695571573,
+        "valid_cost": 2.0204550343580623,
+        "valid_relative_gap": 0.10790270345860242
+      },
+      "angles": [
+        4.525567504429315,
+        1.1906854149627135,
+        3.5331134866982206,
+        1.2901207305462041
+      ],
+      "evaluations": 821,
+      "converged_runs": 2,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            1.460276434329002,
+            4.9671632917220085,
+            4.186121129624798,
+            5.5372181082331
+          ],
+          "final_energy": 4.065289212237085,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            1.5095514999252013,
+            1.5060115494383064,
+            0.5124247683317382,
+            1.3773207369567206
+          ],
+          "final_energy": 3.9142259895100833,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            4.525568143026084,
+            1.1906851036947121,
+            3.5331133674449284,
+            1.2901214241491523
+          ],
+          "final_energy": 3.616728283370268,
+          "evaluations": 126,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            1.939662681269558,
+            2.629170312999131,
+            5.443547116550947,
+            3.5959398549924737
+          ],
+          "final_energy": 3.9089584864943716,
+          "evaluations": 95,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 77,
+      "layers": 2,
+      "mixer": "XY",
+      "optimum": 1.8236755159552314
+    },
+    {
+      "initial": {
+        "energy": 2.0227545099534816,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 2.022754509953481,
+        "valid_relative_gap": 0.1091636051789473
+      },
+      "best": {
+        "energy": 1.8237681206945429,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.9997697770831957,
+        "valid_cost": 1.8237681206945424,
+        "valid_relative_gap": 5.0779175626791684e-05
+      },
+      "angles": [
+        4.161681368917347,
+        0.47754397045782776,
+        1.3273735723711646,
+        1.9990780467923406
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            3.700479113090071,
+            3.6653435234267353,
+            2.6943507158656876,
+            5.086607486581834
+          ],
+          "final_energy": 1.826331660686234,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            4.161681368917347,
+            0.47754397045782776,
+            1.3273735723711646,
+            1.9990780467923406
+          ],
+          "final_energy": 1.8237681206945429,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            3.9941569024537418,
+            0.5241995132561312,
+            2.6063650185903318,
+            1.9299206037539207
+          ],
+          "final_energy": 1.8254923004727215,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            2.9338949300918205,
+            2.4124062712109224,
+            5.535445580608672,
+            2.891467378800269
+          ],
+          "final_energy": 1.8363450039934806,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 77,
+      "layers": 2,
+      "mixer": "Row-Swap",
+      "optimum": 1.8236755159552314
+    },
+    {
+      "initial": {
+        "energy": 4.286243745844593,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 1.7672729465702,
+        "valid_relative_gap": 0.10800867829468852
+      },
+      "best": {
+        "energy": 3.873408127945669,
+        "p_valid": 0.23623239043686925,
+        "p_opt": 0.08222698115310136,
+        "valid_cost": 1.7570339465148705,
+        "valid_relative_gap": 0.10158923927120211
+      },
+      "angles": [
+        0.3036396490501833,
+        2.9262683936603286
+      ],
+      "evaluations": 289,
+      "converged_runs": 4,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.4257504774290184,
+            3.853428920406185
+          ],
+          "final_energy": 4.3670855764748495,
+          "evaluations": 51,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            3.666187109906905,
+            1.1446362056887465
+          ],
+          "final_energy": 3.8919428735823707,
+          "evaluations": 132,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            0.3036405283782254,
+            2.92626886987687
+          ],
+          "final_energy": 3.873408127958412,
+          "evaluations": 46,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            1.6418186120822655,
+            4.78574661985366
+          ],
+          "final_energy": 4.20952357365651,
+          "evaluations": 60,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 88,
+      "layers": 1,
+      "mixer": "XY",
+      "optimum": 1.5949991919649675
+    },
+    {
+      "initial": {
+        "energy": 1.7672729465702006,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 1.7672729465702002,
+        "valid_relative_gap": 0.10800867829468874
+      },
+      "best": {
+        "energy": 1.6181695367775493,
+        "p_valid": 1.0,
+        "p_opt": 0.6328848227994543,
+        "valid_cost": 1.6181695367775493,
+        "valid_relative_gap": 0.014526869310847124
+      },
+      "angles": [
+        3.1938714632865475,
+        2.7184368202184017
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.247135904860141,
+            4.420458586954552
+          ],
+          "final_energy": 1.6229280136652429,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            3.3785650862358296,
+            1.2814137977386268
+          ],
+          "final_energy": 1.6230129122387724,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            3.1938714632865475,
+            2.7184368202184017
+          ],
+          "final_energy": 1.6181695367775493,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            3.1927673726874137,
+            5.860101339080022
+          ],
+          "final_energy": 1.6181699367560753,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 88,
+      "layers": 1,
+      "mixer": "Row-Swap",
+      "optimum": 1.5949991919649675
+    },
+    {
+      "initial": {
+        "energy": 4.286243745844593,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 1.7672729465702,
+        "valid_relative_gap": 0.10800867829468852
+      },
+      "best": {
+        "energy": 3.617469301104612,
+        "p_valid": 0.4096400101498511,
+        "p_opt": 0.11847628815088113,
+        "valid_cost": 1.7948946469947142,
+        "valid_relative_gap": 0.12532636758485394
+      },
+      "angles": [
+        1.4623800146877581,
+        1.5302816693754469,
+        0.6759082936071128,
+        1.36374176982479
+      ],
+      "evaluations": 880,
+      "converged_runs": 2,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            1.8518221636010792,
+            4.608382040195791,
+            4.0374004761539695,
+            5.293700832954476
+          ],
+          "final_energy": 3.9917722053086147,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            1.4623800146877581,
+            1.5302816693754469,
+            0.6759082936071128,
+            1.36374176982479
+          ],
+          "final_energy": 3.617469301104612,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            4.59707861269414,
+            0.7009839521475767,
+            3.1807343547458298,
+            1.2491091226721938
+          ],
+          "final_energy": 3.82757127152304,
+          "evaluations": 92,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            2.2385616148348184,
+            2.4624514776960367,
+            5.047412179377228,
+            3.9285854245886576
+          ],
+          "final_energy": 3.7761119438392865,
+          "evaluations": 188,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 88,
+      "layers": 2,
+      "mixer": "XY",
+      "optimum": 1.5949991919649675
+    },
+    {
+      "initial": {
+        "energy": 1.7672729465702006,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 1.7672729465702002,
+        "valid_relative_gap": 0.10800867829468874
+      },
+      "best": {
+        "energy": 1.601974988848563,
+        "p_valid": 1.0000000000000007,
+        "p_opt": 0.8895576640077452,
+        "valid_cost": 1.601974988848562,
+        "valid_relative_gap": 0.00437354258154854
+      },
+      "angles": [
+        4.686872186602355,
+        0.7266719251206851,
+        3.2884475903949326,
+        0.9277732224769382
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            1.5411214781456404,
+            3.9695286344283254,
+            4.318584498321746,
+            5.795084642603354
+          ],
+          "final_energy": 1.6238922311293573,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            1.8922621933255819,
+            1.8029989362656065,
+            1.5417481127382302,
+            1.1441767204566962
+          ],
+          "final_energy": 1.6168205600727443,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            4.686872186602355,
+            0.7266719251206851,
+            3.2884475903949326,
+            0.9277732224769382
+          ],
+          "final_energy": 1.601974988848563,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            2.3606333884682877,
+            2.4385996149427,
+            5.547582338448953,
+            2.8098047757584714
+          ],
+          "final_energy": 1.6113637173988906,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 88,
+      "layers": 2,
+      "mixer": "Row-Swap",
+      "optimum": 1.5949991919649675
+    },
+    {
+      "initial": {
+        "energy": 3.7680479619139264,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 1.8074032287392405,
+        "valid_relative_gap": 0.09849906066033398
+      },
+      "best": {
+        "energy": 3.470742107165591,
+        "p_valid": 0.38458997332645295,
+        "p_opt": 0.12463868441187215,
+        "valid_cost": 1.8104256247377322,
+        "valid_relative_gap": 0.10033600501923212
+      },
+      "angles": [
+        2.4673487780127337,
+        4.879335221612046
+      ],
+      "evaluations": 272,
+      "converged_runs": 4,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.3549811109793057,
+            4.621689270599417
+          ],
+          "final_energy": 3.7243694140083705,
+          "evaluations": 62,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            4.1021041324278915,
+            0.6384349082740709
+          ],
+          "final_energy": 3.5240576956829943,
+          "evaluations": 54,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            0.6758899696619675,
+            2.9671142989388217
+          ],
+          "final_energy": 3.4910452924976987,
+          "evaluations": 78,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            2.4673497276750305,
+            4.879335534887519
+          ],
+          "final_energy": 3.470742107173132,
+          "evaluations": 78,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 99,
+      "layers": 1,
+      "mixer": "XY",
+      "optimum": 1.6453388932829558
+    },
+    {
+      "initial": {
+        "energy": 1.8074032287392412,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 1.8074032287392408,
+        "valid_relative_gap": 0.0984990606603342
+      },
+      "best": {
+        "energy": 1.67240263678132,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.8807160920464537,
+        "valid_cost": 1.6724026367813196,
+        "valid_relative_gap": 0.01644873503498312
+      },
+      "angles": [
+        6.283185307179586,
+        2.522333331507228
+      ],
+      "evaluations": 652,
+      "converged_runs": 4,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            6.283185307179586,
+            5.663926600699622
+          ],
+          "final_energy": 1.6724026367814575,
+          "evaluations": 157,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            6.283185307179586,
+            2.522332331507228
+          ],
+          "final_energy": 1.6724026367817146,
+          "evaluations": 146,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            6.283185307179586,
+            2.522331687385277
+          ],
+          "final_energy": 1.6724026367823732,
+          "evaluations": 175,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            6.283185307179586,
+            5.66392475704348
+          ],
+          "final_energy": 1.6724026367819111,
+          "evaluations": 174,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 99,
+      "layers": 1,
+      "mixer": "Row-Swap",
+      "optimum": 1.6453388932829558
+    },
+    {
+      "initial": {
+        "energy": 3.7680479619139264,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 1.8074032287392405,
+        "valid_relative_gap": 0.09849906066033398
+      },
+      "best": {
+        "energy": 2.978132865894936,
+        "p_valid": 0.4196050758038119,
+        "p_opt": 0.12163637334916613,
+        "valid_cost": 1.81817285884721,
+        "valid_relative_gap": 0.10504459979025804
+      },
+      "angles": [
+        0.1693224563312011,
+        1.2668140986250362,
+        1.7533596149049662,
+        1.974536377297691
+      ],
+      "evaluations": 936,
+      "converged_runs": 2,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            1.5313127066747403,
+            4.1123399725485275,
+            4.731631109952023,
+            5.303012786486687
+          ],
+          "final_energy": 3.428455531150499,
+          "evaluations": 184,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            0.1693224563312011,
+            1.2668140986250362,
+            1.7533596149049662,
+            1.974536377297691
+          ],
+          "final_energy": 2.978132865894936,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            3.7409749918977693,
+            1.2007968489763043,
+            2.5904585456145672,
+            1.156814161621632
+          ],
+          "final_energy": 3.225955157154686,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            2.0633614304318777,
+            2.7137953702639277,
+            5.6684864691058685,
+            4.0216745501945415
+          ],
+          "final_energy": 3.1433380217718634,
+          "evaluations": 152,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 99,
+      "layers": 2,
+      "mixer": "XY",
+      "optimum": 1.6453388932829558
+    },
+    {
+      "initial": {
+        "energy": 1.8074032287392412,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 1.8074032287392408,
+        "valid_relative_gap": 0.0984990606603342
+      },
+      "best": {
+        "energy": 1.653145085365065,
+        "p_valid": 1.0,
+        "p_opt": 0.9663496512854466,
+        "valid_cost": 1.653145085365065,
+        "valid_relative_gap": 0.004744428101698617
+      },
+      "angles": [
+        3.0589074097598736,
+        2.710094904171834,
+        6.006985949197738,
+        5.838422431748069
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            2.2937200145064414,
+            5.864357841528339,
+            6.283185307179586,
+            5.786653307255927
+          ],
+          "final_energy": 1.6547001791750766,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            5.332687495856575,
+            0.622740078484658,
+            0.8400845545156392,
+            1.6502297954933571
+          ],
+          "final_energy": 1.7109432011303534,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            4.6588881463041965,
+            -3.277022535619614e-19,
+            3.3117218885904096,
+            2.4820398340448855
+          ],
+          "final_energy": 1.6646452008960178,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            3.0589074097598736,
+            2.710094904171834,
+            6.006985949197738,
+            5.838422431748069
+          ],
+          "final_energy": 1.653145085365065,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 99,
+      "layers": 2,
+      "mixer": "Row-Swap",
+      "optimum": 1.6453388932829558
+    },
+    {
+      "initial": {
+        "energy": 3.1625008364264375,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 1.3499481142063579,
+        "valid_relative_gap": 0.14159258208833547
+      },
+      "best": {
+        "energy": 2.5126994452783116,
+        "p_valid": 0.4283244369240566,
+        "p_opt": 0.21031491773006705,
+        "valid_cost": 1.2350533746514414,
+        "valid_relative_gap": 0.04443108305251853
+      },
+      "angles": [
+        4.045201146351479,
+        1.2786220872731127
+      ],
+      "evaluations": 310,
+      "converged_runs": 4,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.223140756559935,
+            4.603340565519622
+          ],
+          "final_energy": 3.0408954483891586,
+          "evaluations": 92,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            4.045200539849154,
+            1.2786228823548256
+          ],
+          "final_energy": 2.512699445291726,
+          "evaluations": 56,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            0.49100534791030465,
+            2.939497570050347
+          ],
+          "final_energy": 2.908844990885479,
+          "evaluations": 55,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            2.4210166704259555,
+            4.813255890386104
+          ],
+          "final_energy": 3.069981740150876,
+          "evaluations": 107,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 110,
+      "layers": 1,
+      "mixer": "XY",
+      "optimum": 1.1825130395792114
+    },
+    {
+      "initial": {
+        "energy": 1.3499481142063585,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 1.3499481142063583,
+        "valid_relative_gap": 0.1415925820883357
+      },
+      "best": {
+        "energy": 1.2078341078682016,
+        "p_valid": 1.0000000000000004,
+        "p_opt": 0.4646042671478389,
+        "valid_cost": 1.2078341078682011,
+        "valid_relative_gap": 0.021412929448964002
+      },
+      "angles": [
+        3.0631529591865387,
+        5.827901891116912
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            2.9818155155541297,
+            4.131021568570658
+          ],
+          "final_angles": [
+            3.0631529591865387,
+            5.827901891116912
+          ],
+          "final_energy": 1.2078341078682016,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.187180480722208,
+            0.8959844422992943
+          ],
+          "final_angles": [
+            3.0635743745884585,
+            2.6863238500268776
+          ],
+          "final_energy": 1.2078341100884065,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            0.06823817645297502,
+            2.35465191833208
+          ],
+          "final_angles": [
+            3.0629525472379853,
+            2.6863001517742093
+          ],
+          "final_energy": 1.2078341088676285,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.7218952434301538,
+            5.091566975505074
+          ],
+          "final_angles": [
+            3.063093026407961,
+            5.827899954568162
+          ],
+          "final_energy": 1.207834108027649,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 110,
+      "layers": 1,
+      "mixer": "Row-Swap",
+      "optimum": 1.1825130395792114
+    },
+    {
+      "initial": {
+        "energy": 3.1625008364264375,
+        "p_valid": 0.22222222222222227,
+        "p_opt": 0.07407407407407408,
+        "valid_cost": 1.3499481142063579,
+        "valid_relative_gap": 0.14159258208833547
+      },
+      "best": {
+        "energy": 2.263352125407108,
+        "p_valid": 0.5703338606405162,
+        "p_opt": 0.27639880675696393,
+        "valid_cost": 1.2351192396983914,
+        "valid_relative_gap": 0.04448678226660374
+      },
+      "angles": [
+        4.852146670146585,
+        0.826339381656254,
+        2.9775440544039964,
+        0.9894994629763133
+      ],
+      "evaluations": 886,
+      "converged_runs": 2,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            1.749547923627114,
+            4.595598040212655,
+            3.0531424277602026,
+            4.981898204948671
+          ],
+          "final_energy": 2.643387634801418,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            1.4621611994805674,
+            1.4484857003731846,
+            0.5674371692718454,
+            1.9955603978119432
+          ],
+          "final_energy": 2.729093975887199,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            4.852147263995701,
+            0.8263399916875317,
+            2.97754353138901,
+            0.9894994222284269
+          ],
+          "final_energy": 2.26335212541623,
+          "evaluations": 166,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            1.7776569820933548,
+            2.7060560946550463,
+            5.251053694735789,
+            3.6195112341291726
+          ],
+          "final_energy": 2.6786313710006673,
+          "evaluations": 120,
+          "converged": true,
+          "message": "Optimization terminated successfully."
+        }
+      ],
+      "seed": 110,
+      "layers": 2,
+      "mixer": "XY",
+      "optimum": 1.1825130395792114
+    },
+    {
+      "initial": {
+        "energy": 1.3499481142063585,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.3333333333333334,
+        "valid_cost": 1.3499481142063583,
+        "valid_relative_gap": 0.1415925820883357
+      },
+      "best": {
+        "energy": 1.1848686983737937,
+        "p_valid": 1.0000000000000002,
+        "p_opt": 0.9601908640860763,
+        "valid_cost": 1.1848686983737935,
+        "valid_relative_gap": 0.001992078493629368
+      },
+      "angles": [
+        4.128810525693008,
+        1.2831712586965764,
+        0.0,
+        1.1119754268326922
+      ],
+      "evaluations": 1200,
+      "converged_runs": 0,
+      "runs": [
+        {
+          "start": [
+            1.627398349581409,
+            4.3056029530221505,
+            4.298213456186057,
+            5.336536490101519
+          ],
+          "final_angles": [
+            3.169996486969833,
+            4.156692129372714,
+            4.352366505570127,
+            5.1264418470557915
+          ],
+          "final_energy": 1.1890551686395223,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.166939400471521,
+            1.4486424642955928,
+            0.9246330356415529,
+            1.4147404484452901
+          ],
+          "final_angles": [
+            4.134082968553844,
+            1.2813692517175959,
+            -6.25821973268954e-20,
+            1.1134091859882962
+          ],
+          "final_energy": 1.1848654963987968,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            4.612006312546328,
+            0.8181525514075455,
+            3.338349042292953,
+            1.3440206526807745
+          ],
+          "final_angles": [
+            5.416279432206653,
+            0.6634205931545144,
+            3.4495603134745827,
+            1.4602237400148077
+          ],
+          "final_energy": 1.194723614521457,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        },
+        {
+          "start": [
+            1.8513829859071926,
+            2.711699178221691,
+            5.2631510792576455,
+            3.822703436380218
+          ],
+          "final_angles": [
+            2.9732279541134035,
+            2.160978382146716,
+            5.374772719665045,
+            2.7238446103308394
+          ],
+          "final_energy": 1.1914405989091819,
+          "evaluations": 300,
+          "converged": false,
+          "message": "Maximum number of function evaluations has been exceeded."
+        }
+      ],
+      "seed": 110,
+      "layers": 2,
+      "mixer": "Row-Swap",
+      "optimum": 1.1825130395792114
+    }
+  ]
+}

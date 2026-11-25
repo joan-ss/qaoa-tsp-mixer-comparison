@@ -1,0 +1,145 @@
+{
+  "qiskit_version": "2.6.2",
+  "checks": [
+    {
+      "seed": 11,
+      "mixer": "XY",
+      "layers": 1,
+      "fidelity": 1.0000000000000036
+    },
+    {
+      "seed": 11,
+      "mixer": "XY",
+      "layers": 2,
+      "fidelity": 1.0000000000000013
+    },
+    {
+      "seed": 11,
+      "mixer": "Row-Swap",
+      "layers": 1,
+      "fidelity": 1.0000000000000813
+    },
+    {
+      "seed": 11,
+      "mixer": "Row-Swap",
+      "layers": 2,
+      "fidelity": 1.0000000000000782
+    },
+    {
+      "seed": 22,
+      "mixer": "XY",
+      "layers": 1,
+      "fidelity": 1.0000000000000027
+    },
+    {
+      "seed": 22,
+      "mixer": "XY",
+      "layers": 2,
+      "fidelity": 1.0000000000000018
+    },
+    {
+      "seed": 22,
+      "mixer": "Row-Swap",
+      "layers": 1,
+      "fidelity": 1.0000000000000817
+    },
+    {
+      "seed": 22,
+      "mixer": "Row-Swap",
+      "layers": 2,
+      "fidelity": 1.0000000000000782
+    }
+  ],
+  "resources": [
+    {
+      "mixer": "XY",
+      "layers": 1,
+      "preparation": {
+        "qubits": 9,
+        "cx": 12,
+        "one_qubit": 21,
+        "depth": 9
+      },
+      "layers_only": {
+        "qubits": 9,
+        "cx": 96,
+        "one_qubit": 153,
+        "depth": 85
+      },
+      "total": {
+        "qubits": 9,
+        "cx": 108,
+        "one_qubit": 171,
+        "depth": 93
+      }
+    },
+    {
+      "mixer": "XY",
+      "layers": 2,
+      "preparation": {
+        "qubits": 9,
+        "cx": 12,
+        "one_qubit": 21,
+        "depth": 9
+      },
+      "layers_only": {
+        "qubits": 9,
+        "cx": 192,
+        "one_qubit": 297,
+        "depth": 153
+      },
+      "total": {
+        "qubits": 9,
+        "cx": 204,
+        "one_qubit": 315,
+        "depth": 161
+      }
+    },
+    {
+      "mixer": "Row-Swap",
+      "layers": 1,
+      "preparation": {
+        "qubits": 10,
+        "cx": 502,
+        "one_qubit": 503,
+        "depth": 997
+      },
+      "layers_only": {
+        "qubits": 10,
+        "cx": 186,
+        "one_qubit": 231,
+        "depth": 213
+      },
+      "total": {
+        "qubits": 10,
+        "cx": 688,
+        "one_qubit": 733,
+        "depth": 1209
+      }
+    },
+    {
+      "mixer": "Row-Swap",
+      "layers": 2,
+      "preparation": {
+        "qubits": 10,
+        "cx": 502,
+        "one_qubit": 503,
+        "depth": 997
+      },
+      "layers_only": {
+        "qubits": 10,
+        "cx": 372,
+        "one_qubit": 460,
+        "depth": 426
+      },
+      "total": {
+        "qubits": 10,
+        "cx": 874,
+        "one_qubit": 962,
+        "depth": 1422
+      }
+    }
+  ],
+  "conditions": "n=4; generic nonzero angles; u/cx; all-to-all; optimization_level=1; transpiler seed=11",
+  "limitations": "Generic permutation state preparation, not optimized; no noise or routing; preliminary costs only."
+}

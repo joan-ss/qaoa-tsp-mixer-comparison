@@ -1,0 +1,98 @@
+[
+  {
+    "mixer": "XY",
+    "layers": 1,
+    "p_valid": 0.3104310669499096,
+    "p_opt": 0.09274656085654663,
+    "valid_gap": 0.11643162192709458,
+    "cx_mean": 108,
+    "cx_min": 108,
+    "cx_max": 108,
+    "evaluations": 240.6,
+    "converged": 40
+  },
+  {
+    "mixer": "XY",
+    "layers": 2,
+    "p_valid": 0.5538647202509389,
+    "p_opt": 0.17726929921520984,
+    "valid_gap": 0.0961402040889422,
+    "cx_mean": 204,
+    "cx_min": 204,
+    "cx_max": 204,
+    "evaluations": 915.3,
+    "converged": 22
+  },
+  {
+    "mixer": "XY",
+    "layers": 3,
+    "p_valid": 0.5758666981621969,
+    "p_opt": 0.20716650731276678,
+    "valid_gap": 0.07221908774857759,
+    "cx_mean": 300,
+    "cx_min": 300,
+    "cx_max": 300,
+    "evaluations": 1163.9,
+    "converged": 7
+  },
+  {
+    "mixer": "XY",
+    "layers": 5,
+    "p_valid": 0.7343068929942584,
+    "p_opt": 0.2516037916777455,
+    "valid_gap": 0.08736848440908236,
+    "cx_mean": 486,
+    "cx_min": 432,
+    "cx_max": 492,
+    "evaluations": 1200,
+    "converged": 0
+  },
+  {
+    "mixer": "XY",
+    "layers": 7,
+    "p_valid": 0.7664015917209491,
+    "p_opt": 0.28078080467677213,
+    "valid_gap": 0.07741497991386673,
+    "cx_mean": 678,
+    "cx_min": 624,
+    "cx_max": 684,
+    "evaluations": 1200,
+    "converged": 0
+  },
+  {
+    "mixer": "XY",
+    "layers": 9,
+    "p_valid": 0.8190163862599118,
+    "p_opt": 0.3425922988556094,
+    "valid_gap": 0.06338797955288153,
+    "cx_mean": 872.4,
+    "cx_min": 840,
+    "cx_max": 876,
+    "evaluations": 1200,
+    "converged": 0
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 1,
+    "p_valid": 1.0000000000000002,
+    "p_opt": 0.6266788974286428,
+    "valid_gap": 0.016412143751991893,
+    "cx_mean": 688,
+    "cx_min": 688,
+    "cx_max": 688,
+    "evaluations": 1025,
+    "converged": 18
+  },
+  {
+    "mixer": "Row-Swap",
+    "layers": 2,
+    "p_valid": 1.0000000000000002,
+    "p_opt": 0.9206515449818066,
+    "valid_gap": 0.0018222634360608447,
+    "cx_mean": 868,
+    "cx_min": 814,
+    "cx_max": 874,
+    "evaluations": 1199.2,
+    "converged": 1
+  }
+]

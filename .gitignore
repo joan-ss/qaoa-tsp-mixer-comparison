@@ -1,0 +1,24 @@
+# Entorns Python i dependencies locals
+.venv/
+venv/
+env/
+.qiskit_deps/
+.pip_tmp/
+
+# Fitxers temporals Python i notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Credencials locals
+.env
+.env.*
+!.env.example
+
+# Paquets de distribucio
+*.zip
+
+# Fitxers del sistema
+Thumbs.db
+.DS_Store
