@@ -3753,7 +3753,6 @@
     }
   ],
   "source_files": [
-    "comparison_results.json",
-    "comparison_extended.json"
+    "results\\experiments_10_instances.json"
   ]
 }

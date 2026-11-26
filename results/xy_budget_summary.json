@@ -1,0 +1,34 @@
+[
+  {
+    "limit": 300,
+    "total_cap": 1200,
+    "p_valid": 0.7873059807868297,
+    "p_opt": 0.2978551734114343,
+    "normalized_energy": 0.4179191471120783,
+    "evaluations": 1200
+  },
+  {
+    "limit": 500,
+    "total_cap": 2000,
+    "p_valid": 0.7891832876855233,
+    "p_opt": 0.2999814560001153,
+    "normalized_energy": 0.41153031613759233,
+    "evaluations": 2000
+  },
+  {
+    "limit": 750,
+    "total_cap": 3000,
+    "p_valid": 0.7908174410439975,
+    "p_opt": 0.30483454464052157,
+    "normalized_energy": 0.4062011593121854,
+    "evaluations": 3000
+  },
+  {
+    "limit": 1000,
+    "total_cap": 4000,
+    "p_valid": 0.7905839799356877,
+    "p_opt": 0.31297056707826953,
+    "normalized_energy": 0.40157223772695655,
+    "evaluations": 4000
+  }
+]

@@ -237,6 +237,42 @@ Fonts: [xy_deeper_summary.md](../results/xy_deeper_summary.md),
 [recursos dels circuits nous](../results/xy_deeper_resources.csv) i
 [gràfica de l'ampliació](../figures/xy_deeper.png).
 
+### 5.3. Comprovació final del pressupost en XY amb 7 capes
+
+Hem ampliat el límit de 300 a 1.000 avaluacions per inici en les instàncies
+11, 22 i 33, fixades abans de la prova. Mantenim els mateixos quatre inicis,
+14 angles, tolerància, estat inicial, hamiltonià i límits dels angles.
+Són 12 cerques repetides, amb un màxim de 4.000 avaluacions per instància.
+Els resultats de les històries a 300 reprodueixen exactament els resultats
+anteriors d'energia i P(opt), cosa que valida el punt de comparació.
+
+| Llavor | P(opt) amb 300 per inici | P(opt) amb 1.000 per inici |
+|---|---:|---:|
+| 11 | 38,31% | 39,23% |
+| 22 | 20,81% | 24,12% |
+| 33 | 30,24% | 30,54% |
+| Mitjana de les tres | 29,79% | 31,30% |
+
+L'excés d'energia normalitzat mitjà baixa del 41,79% al 40,16%; la P(valid)
+mitjana passa del 78,73% al 79,06%. Aquest excés d'energia inclou les
+penalitzacions i no és el gap condicionat a les rutes vàlides.
+
+**Conclusió:** multiplicar per 3,33 el pressupost d'aquestes mateixes cerques
+aporta +1,51 punts percentuals de P(opt) mitjana. La millora és modesta i no
+tanca la diferència observada amb Row-Swap en aquestes instàncies.
+Tanmateix, cap de les 12 cerques convergeix amb 1.000 avaluacions. No podem
+afirmar que l'optimització estigui esgotada ni que aquesta sigui la màxima
+qualitat possible d'XY. La prova només estudia ampliar aquests inicis; no
+compara altres estratègies d'inicialització o optimització.
+
+És una anàlisi complementària de tres instàncies, separada de la comparació
+principal amb pressupost igual i de les mitjanes de deu instàncies.
+No s'han recomptat les portes amb els nous angles. Donem per acabada aquesta
+comprovació limitada per preparar l'informe sense ampliar més l'abast.
+
+Font: [xy_budget_summary.md](../results/xy_budget_summary.md) i
+[gràfica de pressupost en XY profund](../figures/xy_budget.png).
+
 ## 6. Què podem afirmar i què queda pendent
 
 La conclusió central provisional és que, en aquests deu TSP de quatre

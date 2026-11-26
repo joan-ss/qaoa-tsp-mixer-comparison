@@ -1,0 +1,409 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[catalan]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array}
+\graphicspath{{./}{report/}}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small QAOA per al TSP: XY i Row-Swap}
+\fancyhead[R]{\small Miniprojecte, fase 1}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\popt}{P_{\mathrm{opt}}}
+\newcommand{\pvalid}{P_{\mathrm{valid}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Comparació de QAOA amb mescladors\\[3pt] XY i Row-Swap per al TSP}\par
+\vspace{5pt}
+{\large Qualitat ideal de les solucions i recursos del circuit}\par
+Joan Serra Ortega \quad$\cdot$\quad 26 de novembre de 2026
+\end{center}
+
+\begin{abstract}
+Comparem dues configuracions de QAOA per a deu instàncies euclidianes del
+problema del viatjant de comerç (TSP) de quatre ciutats. Utilitzem una mateixa
+codificació i funció de cost, però estats inicials adequats a cada mesclador.
+Els angles s'ajusten amb COBYLA i quatre inicis independents. Amb dues capes,
+Row-Swap obté una probabilitat òptima mitjana del 92,07\%, davant del 17,73\%
+d'XY, però requereix 814--874 portes CX, davant de 204. Ampliar XY fins a nou
+capes augmenta la probabilitat mitjana al 34,26\%, sense tancar la diferència
+sota el pressupost estudiat. Una comprovació en tres instàncies mostra una
+millora modesta en ampliar les avaluacions de COBYLA. Els resultats són
+exploratoris, en simulació ideal; no aïllen l'efecte del mesclador ni demostren
+avantatge quàntic.
+\end{abstract}
+
+\section{Definició formal del TSP}
+Donat un graf complet $G=(V,E)$, amb $V=\{0,\ldots,n-1\}$ i costos
+$d_{ij}\geq0$, el problema del viatjant de comerç consisteix a trobar un
+cicle que visiti cada ciutat exactament una vegada i torni a l'origen,
+minimitzant la longitud total. Si $S_{n-1}$ és el conjunt de permutacions
+de les ciutats diferents de $0$, el problema és
+\begin{equation}
+\min_{\pi\in S_{n-1}}\left[d_{0,\pi_1}+
+\sum_{t=1}^{n-2}d_{\pi_t,\pi_{t+1}}+d_{\pi_{n-1},0}\right].
+\end{equation}
+Fixar l'origen elimina les rotacions equivalents del mateix cicle.
+En aquest projecte, $d_{ij}=\|r_i-r_j\|_2=d_{ji}$: estudiem el TSP euclidià
+simètric. Un recorregut i el seu invers tenen el mateix cost. Per $n=4$
+hi ha sis permutacions amb origen fix i tres cicles diferents si s'identifiquen
+les dues orientacions. La formulació binària següent expressa aquest mateix
+problema amb variables ciutat--posició i penalitzacions de les restriccions.
+
+\newpage
+\section{Objectiu i formulació del problema}
+La pregunta central és com canvia la comparació entre XY i Row-Swap quan es
+considera la qualitat de la solució respecte del nombre de portes de dos
+qubits, i no només respecte del nombre de capes. L'abast es limita a instàncies
+petites, simulació ideal i un únic optimitzador. QAOA és un algorisme
+variacional que alterna una transformació de cost i una de mescla
+\cite{farhi,hadfield}. Aquest estudi compara implementacions concretes,
+no les millors realitzacions possibles de cada família.
+
+Generem quatre punts uniformes en $[0,1]^2$ i utilitzem la distància euclidiana
+$d_{ij}$. Les llavors són 11, 22, 33, 44, 55, 66, 77, 88, 99 i 110. Fixem la ciutat
+inicial $0$ i definim $x_{it}=1$ si la ciutat $i$ ocupa la posició $t$, amb
+$i,t\in\{1,2,3\}$. Això requereix nou qubits. Les restriccions són
+$\sum_t x_{it}=1$ i $\sum_i x_{it}=1$: una visita per ciutat i una ciutat per posició.
+
+La funció de cost implementada és
+\begin{align}
+L(x)&=\sum_{i=1}^{3}\bigl(d_{0i}x_{i1}+d_{i0}x_{i3}\bigr)
+ +\sum_{t=1}^{2}\sum_{i,j=1}^{3}d_{ij}x_{it}x_{j,t+1},\\
+C(x)&=\sum_{i=1}^{3}\left(\sum_t x_{it}-1\right)^2
+ +\sum_{t=1}^{3}\left(\sum_i x_{it}-1\right)^2,\\
+E(x)&=L(x)+\lambda C(x),\qquad \lambda=2\max_{i,j}d_{ij},\qquad
+H_C=\sum_x E(x)\ket{x}\bra{x}.
+\end{align}
+En rutes vàlides, $L$ és la longitud del recorregut tancat i $C=0$. Hem
+comprovat, enumerant les 512 cadenes de cada instància, que l'energia de les
+rutes vàlides coincideix amb el cost clàssic i que totes les configuracions
+invàlides tenen energia superior a l'òptim. Aquesta verificació és per a les
+instàncies estudiades, no una prova general sobre la penalització.
+La referència exacta s'obté enumerant les $3!=6$ rutes amb ciutat inicial
+fixada; les dues orientacions d'una ruta òptima simètrica es compten com a òptimes.
+
+\newpage
+\section{Circuits, estats inicials i protocol experimental}
+Un estat s'escriu $\ket{\psi}=\sum_x a_x\ket{x}$, amb
+$\sum_x|a_x|^2=1$. Les amplituds $a_x$ són nombres complexos; les cadenes de
+bits etiqueten les components del vector. Una capa aplica
+\begin{equation}
+\ket{\psi_k}=U_M(\beta_k)U_C(\gamma_k)\ket{\psi_{k-1}},\qquad
+U_C(\gamma)=e^{-i\gamma H_C},\qquad a_x'=a_xe^{-i\gamma E(x)}.
+\end{equation}
+El cost canvia fases, sense modificar directament les probabilitats. El
+mesclador combina amplituds i permet que aquestes fases afectin les
+probabilitats per interferència. No es mesura ni es reinicia entre capes.
+
+\paragraph{XY per files.}
+Preparem cada fila en $\ket{W_3}=(\ket{100}+\ket{010}+\ket{001})/\sqrt3$.
+El producte de les tres files és uniforme sobre 27 configuracions; sis són
+vàlides. El mesclador és un producte ordenat de rotacions entre totes les
+parelles de posicions de cada fila:
+\begin{equation}
+U_{ab}^{XY}(\beta)=e^{-i\beta(X_aX_b+Y_aY_b)/2},\qquad
+\begin{pmatrix}a_x''\\a_y''\end{pmatrix}=
+\begin{pmatrix}\cos\beta&-i\sin\beta\\-i\sin\beta&\cos\beta\end{pmatrix}
+\begin{pmatrix}a_x'\\a_y'\end{pmatrix}.
+\end{equation}
+Aquí $x,y$ difereixen per $10\leftrightarrow01$. Es conserva un 1 per fila,
+però no per columna. L'ordre és fix: files i parelles en ordre lexicogràfic.
+En Qiskit cada rotació s'implementa amb $R_{XX}(\beta)$ i $R_{YY}(\beta)$.
+
+\paragraph{Row-Swap.}
+Preparem una superposició uniforme de les sis rutes vàlides. Per a cada
+parella de files apliquem, també en ordre lexicogràfic,
+\begin{equation}
+U_{ab}^{RS}(\beta)=e^{-i\beta S_{ab}}
+=\cos\beta\,I-i\sin\beta\,S_{ab},\qquad S_{ab}^2=I,
+\end{equation}
+on $S_{ab}$ intercanvia les files completes. Això preserva les dues
+restriccions sobre estats vàlids. No és un producte d'intercanvis parcials de
+qubits. La implementació amb portes utilitza un auxiliar net, Hadamard,
+$R_Z$ i intercanvis controlats; l'auxiliar retorna a zero. La preparació de
+permutacions es fa amb síntesi genèrica, sense optimització específica.
+
+\paragraph{Ajust dels angles i mètriques.}
+COBYLA minimitza l'energia mitjana $F=\bra{\psi}H_C\ket{\psi}$.
+Cada avaluació prepara de nou l'estat inicial, executa les $p$ capes amb els
+$2p$ angles proposats i calcula $F$ exactament. Utilitzem quatre inicis
+independents, angles en $[0,2\pi]$, \texttt{rhobeg=0.1},
+\texttt{tol=1e-6} i fins a 300 avaluacions per inici. Llavors dels angles:
+\texttt{Random(11+p)}, compartides entre instàncies i mescladors a igual $p$.
+La finestra dels angles és una elecció pilot; $\gamma$ no és en general
+periòdic amb període $2\pi$. Conservem el candidat factible de menor energia
+entre totes les cerques i l'estat inicial; no seleccionem per $\popt$.
+\begin{equation}
+\pvalid=\sum_{x\in\mathcal V}|a_x|^2,\qquad
+\popt=\sum_{x\in\mathcal O}|a_x|^2,\qquad
+g_{\mathrm{valid}}=\frac{\sum_{x\in\mathcal V}|a_x|^2L(x)}{\pvalid L_*}-1.
+\end{equation}
+$\mathcal V$ i $\mathcal O$ són els conjunts vàlid i òptim; $L_*$ és la longitud
+òptima exacta. $\popt$ és una probabilitat per mesura ideal, no una taxa de
+convergència de COBYLA. Els estats inicials són diferents:
+$\pvalid=22,22\%$ per XY i $100\%$ per Row-Swap.
+
+\newpage
+\section{Comparació principal: qualitat i recursos}
+La taula~\ref{tab:main} resumeix les deu instàncies. Els límits màxims són
+iguals (1.200 avaluacions per configuració), però el consum real difereix.
+Les profunditats $p=1,2$ s'optimitzen independentment; no s'inicialitza
+$p=2$ amb els angles de $p=1$.
+\begin{table}[h]\centering\small
+\caption{Mitjanes entre instàncies. DE: desviació estàndard mostral entre
+instàncies, no interval de confiança. $g_{\mathrm{valid}}$ és condicionat a validesa.}
+\label{tab:main}
+\begin{tabular}{lrrrrr}
+\toprule
+Configuració & $\pvalid$ & $\popt\pm$DE & $g_{\mathrm{valid}}$ & Aval. & Conv.\\
+\midrule
+XY, $p=1$ &31,04\%&9,27$\pm$6,49\%&11,64\%&240,6&40/40\\
+XY, $p=2$ &55,39\%&17,73$\pm$7,65\%&9,61\%&915,3&22/40\\
+RS, $p=1$ &100\%&62,67$\pm$12,70\%&1,64\%&1.025,0&18/40\\
+RS, $p=2$ &100\%&92,07$\pm$12,81\%&0,18\%&1.199,2&1/40\\
+\bottomrule
+\end{tabular}
+\end{table}
+Row-Swap obté més $\popt$ en totes les instàncies, per a totes dues
+profunditats. Augmentar a dues capes redueix l'energia en les deu instàncies
+per als dos mescladors i augmenta $\popt$ en 9/10 casos per XY i 10/10 per RS.
+L'excepció d'XY mostra que reduir energia no equival a augmentar sempre
+la probabilitat òptima. La validesa del 100\% de RS és coherent amb el seu
+estat inicial i les operacions que preserven restriccions.
+
+\paragraph{Compilació i validació.}
+Reutilitzem els angles optimitzats i compilem els circuits en base U/CX,
+amb nivell 1, llavor 11 i connectivitat completa, sense routing físic.
+Validem les 40 configuracions compilades contra el simulador propi:
+fidelitat unitària i coincidència d'energia i probabilitats dins de $10^{-8}$.
+Aquest protocol manté el recompte preliminar del projecte; difereix de la
+proposta inicial RZ/SX/X/CX amb nivell 3. No barregem recomptes dels dos protocols.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figures/quality_vs_cx.pdf}
+\caption{Qualitat ideal respecte de CX. Punts petits: instàncies; grans:
+mitjanes. Esquerra: cost complet, emprat per comparar. Dreta: només capes,
+diagnòstic que exclou la preparació i no representa una execució completa.}
+\label{fig:quality}
+\end{figure}
+Amb preparació inclosa, XY requereix 108 CX ($p=1$) i 204 ($p=2$); RS,
+688 i 814--874, respectivament. La preparació costa 12 CX per XY i 502 per
+RS. Les profunditats totals són 93/161 per XY i 1.209/1.356--1.422 per RS.
+En una instància RS $p=2$ té $\gamma_2=0$, fet que permet simplificacions.
+La qualitat superior de RS té, en aquesta implementació, més cost de circuit.
+No és un cost mínim demostrat de Row-Swap: la preparació és genèrica.
+
+\newpage
+\section{Efecte del pressupost en una i dues capes}
+Per separar una part de l'efecte del pressupost clàssic, repetim les mateixes
+cerques registrant cada millora factible d'energia. Per a cada límit $b$,
+prenem el millor resultat per energia dels quatre inicis fins a $b$
+avaluacions cadascun; el màxim total és $4b$. Una cerca que ja ha acabat
+conserva el resultat sense consumir avaluacions fictícies. Aquesta és una
+comparació a límit disponible igual, no a consum exacte igual.
+
+\begin{table}[h]\centering\small
+\caption{$\popt$ mitjana a dos pressupostos. Es conserva la solució
+seleccionada per energia, encara que no maximitzi $\popt$.}
+\begin{tabular}{lrrr}\toprule
+Configuració & 50 per inici & 300 per inici & Canvi (punts)\\\midrule
+XY, $p=1$ &9,27\%&9,27\%&$\approx 0$\\
+RS, $p=1$ &60,65\%&62,67\%&$+2,02$\\
+XY, $p=2$ &16,56\%&17,73\%&$+1,17$\\
+RS, $p=2$ &90,18\%&92,07\%&$+1,89$\\\bottomrule
+\end{tabular}
+\end{table}
+
+La diferència favorable a RS ja apareix amb pressupostos petits.
+Multiplicar per sis el límit disponible només aporta una millora mitjana
+petita de $\popt$ en aquestes configuracions. L'energia encara disminueix:
+per XY $p=2$, l'excés normalitzat $F/L_*-1$ baixa del 93,37\% al 89,05\%.
+Aquesta magnitud inclou penalitzacions i no és $g_{\mathrm{valid}}$.
+
+\begin{figure}[h]\centering
+\includegraphics[width=.96\linewidth]{figures/convergence.pdf}
+\caption{Evolució mitjana a límits iguals per inici. A dalt, excés
+d'energia normalitzat (escala simètrica logarítmica, lineal fins al 0,1\%);
+a baix, $\popt$ dels angles seleccionats per energia. No són trajectòries
+d'una única cerca: es pren el millor dels quatre inicis a cada límit.}
+\label{fig:convergence}
+\end{figure}
+
+Arribar al màxim no vol dir que no s'hagin trobat bons angles.
+El criteri d'aturada de COBYLA està relacionat amb la regió de confiança:
+\texttt{tol} no és una tolerància directa sobre la millora d'energia ni
+un llindar de $\popt$ \cite{scipy}. Per RS $p=2$, només 1/40 cerques declara
+convergència, tot i la qualitat ideal elevada. La prova no estableix que
+50 avaluacions siguin suficients per a cada instància o per a circuits més profunds.
+
+\newpage
+\section{XY amb més capes i comprovació del pressupost}
+Per acostar els costos CX, afegim XY $p=3,5,7,9$, amb el mateix protocol de
+quatre inicis i màxim 300 avaluacions per inici. El nombre d'angles augmenta
+fins a 18. Validem també els 40 circuits nous compilats. Els resultats són:
+\begin{table}[h]\centering\small
+\caption{Ampliació de XY; mitjanes sobre les mateixes deu instàncies.}
+\begin{tabular}{rrrrrr}\toprule
+$p$ & $\pvalid$ & $\popt$ & CX totals & Profunditat & Conv.\\\midrule
+3&57,59\%&20,72\%&300&229&7/40\\
+5&73,43\%&25,16\%&432--492&321--365&0/40\\
+7&76,64\%&28,08\%&624--684&457--501&0/40\\
+9&81,90\%&34,26\%&840--876&605--637&0/40\\\bottomrule
+\end{tabular}
+\end{table}
+XY millora en mitjana, però no tanca la diferència: RS $p=1$ supera XY
+$p=7$ en $\popt$ en les deu instàncies, amb CX propers (688 davant de
+624--684). RS $p=2$ també supera XY $p=9$ en totes deu. Els pressupostos
+no són exactament iguals i depenen de les simplificacions dels angles.
+RS $p=1$ té menys CX i més $\popt$ que XY $p=9$ en totes les instàncies;
+això no implica menys profunditat: XY $p=9$ és menys profund.
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figures/xy_deeper.pdf}
+\caption{Ampliar XY augmenta la qualitat mitjana, però també els recursos.
+Línies horitzontals: referències RS, no circuits XY. El panell dret inclou preparació.}
+\end{figure}
+
+\paragraph{Més avaluacions per a XY profund.}
+Fixem prèviament les instàncies 11, 22 i 33 i repetim XY $p=7$ amb els
+mateixos quatre inicis, ampliant el màxim a 1.000 avaluacions per inici.
+Els prefixos a 300 reprodueixen exactament els resultats anteriors.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Llavor & $\popt$, 300/inici & $\popt$, 1.000/inici & Conv. final\\\midrule
+11&38,31\%&39,23\%&0/4\\
+22&20,81\%&24,12\%&0/4\\
+33&30,24\%&30,54\%&0/4\\
+Mitjana&29,79\%&31,30\%&0/12\\\bottomrule
+\end{tabular}
+\end{center}
+L'excés normalitzat mitjà baixa del 41,79\% al 40,16\%. Multiplicar el
+pressupost per 3,33 aporta $+1,51$ punts de $\popt$, una millora modesta en
+aquests inicis. Cap cerca convergeix: no podem donar per esgotada la cerca
+ni deduir un límit teòric d'XY. Aquesta prova de tres instàncies té més
+pressupost clàssic i no substitueix la comparació principal. No hem recomptat
+les portes dels nous angles.
+
+\newpage
+\section{Discussió, limitacions i conclusions}
+\paragraph{Resposta a la pregunta inicial.}
+Amb el protocol estudiat, Row-Swap obté millor qualitat ideal a igual
+nombre de capes, mentre que XY utilitza menys CX i menys profunditat en les
+configuracions inicials. La figura qualitat--CX revela un compromís,
+en lloc d'un guanyador universal. Ampliar XY fins a costos CX propers no
+reverteix l'ordre observat sota el pressupost clàssic fixat. Això no confirma
+la hipòtesi que XY tindria necessàriament una frontera qualitat--CX millor.
+La frontera mostrada correspon només als punts provats, no a tots els
+circuits o angles possibles.
+
+\paragraph{Què limita aquesta interpretació?}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Estats inicials diferents.} Comparem configuracions completes.
+La validesa inicial de RS ja és superior; no aïllem una causa única de la diferència.
+\item \textbf{Mida i variabilitat.} Deu instàncies de quatre ciutats no
+demostren escalabilitat. Compartim un únic conjunt de quatre inicis per
+profunditat; falta estudiar altres llavors i esquemes d'inicialització.
+\item \textbf{Optimització incompleta.} Més capes amplien la família de
+circuits, però fan créixer el nombre de paràmetres. Amb inicis independents
+i límit fix, el resultat no ha de ser monòton. Fins i tot la comprovació
+amb 1.000 avaluacions no garanteix convergència o òptim global.
+\item \textbf{Recursos dependents de la implementació.} La preparació RS
+és genèrica. El recompte depèn de la síntesi, la base, el nivell de
+compilació i els angles. No hi ha topologia física, routing, soroll o mesures finites.
+\item \textbf{Mètriques de costos diferents.} Comptem CX per circuit final,
+no totes les avaluacions de l'optimitzador ni els shots necessaris per
+estimar l'energia. Menys CX no equival directament a menys temps real.
+\end{itemize}
+
+\paragraph{Reproducció i traçabilitat.}
+El codi clàssic i els mescladors són a \texttt{src/}. Els scripts de
+\texttt{experiments/} generen els JSON detallats, resums i figures. Els resultats
+principals són \texttt{experiments\_10\_instances.json}; els recursos,
+\texttt{circuit\_resources.json}; les ampliacions,
+\texttt{xy\_deeper.json} i \texttt{xy\_budget\_1000.json}, tots dins de
+\texttt{results/}. Les taules i figures es poden regenerar sense repetir
+l'optimització. Les instruccions són als README de cada experiment.
+COBYLA s'ha executat amb SciPy 1.13.1 i NumPy 1.26.4; els circuits, amb
+Qiskit 2.6.2, NumPy 2.1.3 i SciPy 1.15.3 en un entorn separat. Les figures
+s'han generat amb Matplotlib 3.8.4. Cal conservar aquestes versions:
+canviar la implementació de COBYLA pot canviar les trajectòries de cerca.
+
+\paragraph{Conclusió final i continuació.}
+Row-Swap amb dues capes és la configuració amb millor probabilitat òptima
+ideal de les estudiades. XY és més econòmic per capa i augmenta la seva
+qualitat amb més capes, però no elimina la diferència sota aquest protocol.
+El cost de preparar l'estat i la dificultat d'ajustar molts angles són
+essencials per interpretar el compromís qualitat--recursos. La prova
+complementària de pressupost aporta una millora modesta, sense resoldre
+la manca de convergència. La fase es tanca amb evidència reproduïble i
+limitacions explícites, sense afirmar avantatge quàntic. La sensibilitat
+a altres inicis, preparacions especialitzades, més ciutats i soroll es
+deixen com a continuacions possibles, no com a requisits per completar-la.
+
+\newpage
+\section{Hem trobat un avantatge respecte d'un algorisme clàssic?}
+\textbf{No hem demostrat cap avantatge quàntic respecte d'un resolutor clàssic.}
+La comparació principal és entre dues configuracions de QAOA. El càlcul
+clàssic exacte que ja utilitzem enumera les sis rutes amb origen fix i retorna
+sempre una ruta òptima, mentre que QAOA produeix una distribució de probabilitat.
+Per tant, no hi ha millora de qualitat respecte d'aquesta referència exacta.
+Això no és una comparació de temps: no hem mesurat temps equivalents de
+resolució completa, ni el consum real d'un dispositiu quàntic.
+
+El 92,07\% de probabilitat òptima mitjana de Row-Swap amb dues capes es refereix
+a un mesurament després d'ajustar els angles; no és una acceleració del 92,07\%.
+A més, simulem els estats en un ordinador clàssic. El recompte de portes
+quantifica recursos del circuit, però no prova que resoldre el problema sigui
+més ràpid que amb un algorisme clàssic.
+
+\paragraph{Què caldria comparar?}
+Una ampliació podria executar enumeració exacta i heurístiques com veí més
+proper amb millores 2-opt sobre les mateixes instàncies, mesurant qualitat,
+probabilitat d'èxit i temps total. Per al mètode híbrid caldria incloure la
+preparació, totes les avaluacions de COBYLA, els mesuraments i la lectura de
+resultats. Amb èxits independents de probabilitat $q$, el nombre de mostres
+per arribar a una probabilitat d'èxit almenys $\alpha$ és
+\[
+N_{\alpha}=\left\lceil\frac{\log(1-\alpha)}{\log(1-q)}\right\rceil,
+\qquad 0<q<1.
+\]
+Aquesta expressió s'aplica a cada instància i no a la mitjana de probabilitats.
+Caldria estudiar també com creixen els costos amb $n$: quatre ciutats no
+permeten establir un avantatge d'escalabilitat.
+
+\paragraph{Context de la literatura.}
+Lykov et al. comparen QAOA amb resolutors clàssics en MaxCut i analitzen tant
+la qualitat com el temps i la freqüència de mostreig necessària per a un possible
+avantatge \cite{lykov}. Les seves condicions són específiques de MaxCut;
+no les traslladem al TSP. Aquest treball justifica incloure el cost complet
+de l'execució en una futura comparació, però no aporta una prova d'avantatge
+per a les nostres instàncies.
+
+\textbf{Conclusió per al miniprojecte:} observem un millor rendiment ideal de
+Row-Swap respecte d'XY sota el protocol estudiat. No observem una millora
+sobre la solució clàssica exacta ni disposem d'evidència d'acceleració quàntica.
+La comparació temporal amb resolutors clàssics queda pendent.
+
+\begin{thebibliography}{9}\small
+\bibitem{farhi} E. Farhi, J. Goldstone i S. Gutmann.
+\emph{A Quantum Approximate Optimization Algorithm}. 2014.
+\href{https://arxiv.org/abs/1411.4028}{arXiv:1411.4028}.
+\bibitem{hadfield} S. Hadfield et al.
+\emph{From the Quantum Approximate Optimization Algorithm to a Quantum
+Alternating Operator Ansatz}. Algorithms 12(2), 34, 2019.
+\href{https://doi.org/10.3390/a12020034}{doi:10.3390/a12020034}.
+\bibitem{scipy} SciPy. \emph{minimize(method='COBYLA')}, manual de la versió 1.13.
+\href{https://docs.scipy.org/doc/scipy-1.13.0/reference/optimize.minimize-cobyla.html}{Documentació oficial}.
+\bibitem{lykov} D. Lykov et al. \emph{Sampling frequency thresholds for the quantum advantage of the quantum approximate optimization algorithm}. npj Quantum Information 9, 73 (2023). \href{https://arxiv.org/abs/2206.03579}{arXiv:2206.03579}.
+\end{thebibliography}
+\end{document}
