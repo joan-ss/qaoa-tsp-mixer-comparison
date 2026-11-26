@@ -5,7 +5,7 @@
 \usepackage{lmodern,microtype}
 \usepackage[margin=19mm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,array}
-\graphicspath{{./}{report/}}
+\graphicspath{{./}{informe_amb_annex/}}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
 \usepackage{fancyhdr}
@@ -60,7 +60,18 @@ hi ha sis permutacions amb origen fix i tres cicles diferents si s'identifiquen
 les dues orientacions. La formulació binària següent expressa aquest mateix
 problema amb variables ciutat--posició i penalitzacions de les restriccions.
 
-\newpage
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.85\linewidth,height=4.5cm,keepaspectratio]{figures/tsp_example.pdf}
+\caption{Exemple real del conjunt experimental (llavor 11). A l'esquerra,
+les quatre ciutats; a la dreta, un cicle òptim calculat per enumeració clàssica.
+Les arestes representen distàncies euclidianes, no carreteres. La figura
+il·lustra l'objectiu del problema, no una ruta seleccionada per QAOA.}
+\label{fig:tsp-example}
+\end{figure}
+
+\clearpage
 \section{Objectiu i formulació del problema}
 La pregunta central és com canvia la comparació entre XY i Row-Swap quan es
 considera la qualitat de la solució respecte del nombre de portes de dos
@@ -406,4 +417,35 @@ Alternating Operator Ansatz}. Algorithms 12(2), 34, 2019.
 \href{https://docs.scipy.org/doc/scipy-1.13.0/reference/optimize.minimize-cobyla.html}{Documentació oficial}.
 \bibitem{lykov} D. Lykov et al. \emph{Sampling frequency thresholds for the quantum advantage of the quantum approximate optimization algorithm}. npj Quantum Information 9, 73 (2023). \href{https://arxiv.org/abs/2206.03579}{arXiv:2206.03579}.
 \end{thebibliography}
+
+\clearpage
+\appendix
+\section{Figures complementàries dels experiments}
+Aquest annex mostra el detall per instància i la sensibilitat d'XY profund
+al pressupost. Complementa les mitjanes i les taules del text principal;
+no afegeix experiments nous.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/instances.pdf}
+\caption{Probabilitat òptima per instància en la comparació principal.
+Cada punt correspon a una de les deu llavors i als angles seleccionats per
+menor energia després de quatre inicis de COBYLA. Les línies uneixen els
+punts per llegibilitat: les llavors identifiquen instàncies independents,
+no una variable física contínua. Els estats inicials dels mescladors són diferents.}
+\label{fig:instances-annex}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.96\linewidth,height=8cm,keepaspectratio]{figures/xy_budget.pdf}
+\caption{Prova complementària d'XY amb set capes en les instàncies 11, 22 i 33.
+Es repeteixen els mateixos quatre inicis amb un límit ampliat fins a 1.000
+avaluacions per inici. L'eix de pressupost és per inici (el màxim total és
+quatre vegades aquest límit). La selecció és per energia, de manera que
+la probabilitat òptima no ha de créixer monòtonament. Aquesta prova de tres
+instàncies no substitueix la comparació principal de deu.}
+\label{fig:budget-annex}
+\end{figure}
+
 \end{document}
