@@ -1,5 +1,6 @@
 # Entorns Python i dependencies locals
 .venv/
+.venv_experiments/
 venv/
 env/
 .qiskit_deps/
