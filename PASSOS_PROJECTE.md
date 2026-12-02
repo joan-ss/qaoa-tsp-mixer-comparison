@@ -1,8 +1,8 @@
-# Passos realitzats del miniprojecte QAOA–TSP
+# Passos realitzats del projecte QAOA–TSP
 
 Resum cronològic fins a l’estat actual del projecte.
 
-1. **Definir el miniprojecte:** comparar QAOA amb mescladors **XY i Row-Swap**, estudiant qualitat i cost dels circuits.
+1. **Definir el projecte:** comparar QAOA amb mescladors **XY i Row-Swap**, estudiant qualitat i cost dels circuits.
 
 2. **Llegir referències:** revisar el TFG d’inspiració i papers sobre QAOA, mescladors que preserven restriccions i *warm-start*.
 

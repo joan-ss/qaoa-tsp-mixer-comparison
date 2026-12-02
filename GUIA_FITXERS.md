@@ -1,4 +1,4 @@
-# Guia dels fitxers del miniprojecte QAOA–TSP
+# Guia dels fitxers del projecte QAOA–TSP
 
 Revisió de la carpeta `mini_proj` del 26 de novembre de 2026. Cada entrada descriu un fitxer existent; no s’ha modificat ni mogut cap fitxer del projecte original.
 
@@ -52,7 +52,7 @@ Els `.md` són textos llegibles; els `.py` són programes; els `.json` guarden d
 
 **`EXPERIMENTS_README.md`** — Explica la comparació principal de deu instàncies i com es van ajuntar les tres inicials amb les set noves. Algunes ordres conserven rutes de l’organització anterior.
 
-**`Mini_proyecto_Fase_1_QAOA_TSP.pdf`** — Pla inicial del miniprojecte: objectius, abast i passos previstos per comparar les configuracions QAOA per al TSP.
+**`Proyecto_Fase_1_QAOA_TSP.pdf`** — Pla inicial del projecte: objectius, abast i passos previstos per comparar les configuracions QAOA per al TSP.
 
 **`QISKIT_README.md`** — Instruccions per construir i validar els circuits Qiskit. Aclareix que aquesta validació reutilitza angles i no torna a optimitzar-los.
 
