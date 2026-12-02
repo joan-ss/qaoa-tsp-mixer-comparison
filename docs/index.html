@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QAOA per al TSP · XY i Row-Swap</title>
+  <meta name="description" content="Una exploració interactiva de QAOA per al problema del viatjant: codificació, mescladors XY i Row-Swap, resultats ideals i cost dels circuits.">
+  <meta name="theme-color" content="#fdfdfb">
+  <meta property="og:title" content="QAOA per al TSP: dues maneres d’explorar les rutes">
+  <meta property="og:description" content="De la codificació amb nou qubits al compromís entre probabilitat òptima i portes CX. Un miniprojecte de Joan Serra Ortega.">
+  <link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="site/fonts/source-serif-4-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="site/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site/styles.css">
+  <script defer src="site/data.js"></script>
+  <script defer src="site/simulator.js"></script>
+  <script defer src="site/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#problema">Salta al contingut</a>
+<main id="contingut">
+  <header class="masthead" id="inici">
+    <div class="column">
+      <p class="mark"><img src="site/favicon.svg" width="30" height="30" alt=""> QAOA · TSP</p>
+      <h1>Dues maneres d’explorar les rutes amb un circuit quàntic</h1>
+      <p class="author">Joan Serra Ortega</p>
+      <p class="muted subtitle">Mescladors XY i Row-Swap · Miniprojecte de computació quàntica</p>
+      <nav class="links" aria-label="Recursos del projecte">
+        <a class="button" href="informe/informe.pdf">Informe PDF</a>
+        <a class="button" href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison">Codi</a>
+        <a class="button" href="site/results.json" download>Dades</a>
+        <a class="button" href="#resultats">Resultats</a>
+      </nav>
+      <p class="lede">Trobar una ruta curta és només una part del problema. Un circuit també ha d’aprendre a produir <em>rutes vàlides</em>. Comparem dues maneres de moure les amplituds quàntiques: XY, que preserva una part de les restriccions, i Row-Swap, que es manté dins les rutes permeses.</p>
+    </div>
+    <figure class="figure hero-figure">
+      <div class="figure-stage">
+        <div class="figure-heading"><h2>Què obtenim després d’ajustar els angles?</h2><span class="eyebrow">10 instàncies · 2 capes · simulació ideal</span></div>
+        <div class="hero-comparison" id="hero-comparison">
+          <div class="probability-row"><span class="series-label xy">XY</span><div class="probability-track"><span class="optimal xy-fill" style="width:17.72693%"></span><span class="valid xy-light" style="width:37.65954%"></span></div><strong>17,73%</strong></div>
+          <div class="probability-row"><span class="series-label rs">Row-Swap</span><div class="probability-track"><span class="optimal rs-fill" style="width:92.06515%"></span><span class="valid rs-light" style="width:7.93485%"></span></div><strong>92,07%</strong></div>
+        </div>
+        <div class="legend"><span><i class="swatch" style="background:var(--rs)"></i>Ruta òptima</span><span><i class="swatch" style="background:var(--rs-light)"></i>Vàlida, no òptima</span><span><i class="swatch" style="background:var(--rule)"></i>Invàlida</span></div>
+        <div class="hero-foot"><span>XY: <b>204 CX</b></span><span>Row-Swap: <b>814–874 CX</b></span><span>Preparació de l’estat inclosa</span></div>
+      </div>
+      <figcaption>Probabilitats mitjanes per mesura, amb els angles escollits per menor energia. Row-Swap concentra més probabilitat en rutes òptimes, amb més portes de dos qubits. Els estats inicials són diferents: comparem dues configuracions completes.</figcaption>
+    </figure>
+    <nav class="contents column" aria-label="Recorregut de lectura"><a href="#problema">El problema</a><a href="#qaoa">L’algorisme</a><a href="#mescladors">Els mescladors</a><a href="#laboratori">Experimenta</a><a href="#resultats">L’evidència</a><a href="#limits">Els límits</a></nav>
+  </header>
+
+  <section class="section" id="problema" aria-labelledby="problema-title">
+    <div class="column">
+      <h2 id="problema-title">Quatre ciutats, sis rutes possibles</h2>
+      <p>El problema del viatjant de comerç, o TSP, demana visitar cada ciutat una vegada, tornar a l’origen i minimitzar la distància total. Aquí les ciutats són punts del pla i les distàncies són euclidianes. Fixem la ciutat 0 com a origen: queden 3! = 6 ordres de visita.</p>
+      <p>Una ruta i el seu recorregut invers tenen el mateix cost. Per tant, les sis permutacions representen tres cicles si n’identifiquem les dues orientacions. Aquesta mida ens permet calcular l’òptim clàssic exacte i utilitzar-lo com a referència.</p>
+    </div>
+    <figure class="figure">
+      <div class="figure-stage">
+        <div class="controls"><label>Instància <select id="route-seed" data-seeds aria-label="Instància del mapa"></select></label><button id="next-route" type="button" class="button">Canvia la ruta</button><button id="best-route" type="button" class="button">Mostra una ruta òptima</button></div>
+        <div class="route-layout"><div id="route-map" class="map-host"></div><div class="route-info"><p class="eyebrow">Ciutat · posició</p><div id="route-matrix"></div><p id="route-order" class="route-order"></p><p id="route-distance" class="readout" role="status" aria-live="polite"></p><p class="small muted">Un 1 a la fila <var>i</var> i columna <var>t</var> situa la ciutat <var>i</var> a la posició <var>t</var>.</p></div></div>
+      </div>
+      <figcaption>Coordenades reals dels experiments. El mapa i la matriu descriuen la mateixa ruta; les distàncies es calculen directament de les coordenades. L’òptim es troba enumerant les sis rutes, sense executar QAOA.</figcaption>
+    </figure>
+    <div class="column after-figure">
+      <h3>De la ruta als qubits</h3>
+      <p>Representem les tres ciutats restants i les tres posicions amb una matriu binària 3 × 3. Cada casella és una variable <var>x<sub>it</sub></var>, codificada en un qubit. Una ruta vàlida té <strong>exactament un 1 a cada fila i a cada columna</strong>.</p>
+      <p>Nou qubits descriuen 2⁹ = 512 cadenes de bits, però només sis codifiquen rutes vàlides. Aquest desajust és el centre del projecte: com evitem dedicar probabilitat a configuracions que no són solucions?</p>
+      <details><summary>La funció de cost, amb les restriccions</summary><div class="detail-body">
+        <p>Per a <var>i, t</var> ∈ {1, 2, 3}, la longitud de la ruta codificada és:</p>
+        <div class="equation">L(x) = ∑<sub>i</sub> (d<sub>0i</sub>x<sub>i1</sub> + d<sub>i0</sub>x<sub>i3</sub>)<br>+ ∑<sub>t=1</sub><sup>2</sup> ∑<sub>i,j</sub> d<sub>ij</sub>x<sub>it</sub>x<sub>j,t+1</sub>.</div>
+        <p>Afegim el quadrat de cada incompliment. D’aquesta manera, complir una restricció contribueix zero al cost:</p>
+        <div class="equation">C(x) = ∑<sub>i</sub> (∑<sub>t</sub> x<sub>it</sub> − 1)² + ∑<sub>t</sub> (∑<sub>i</sub> x<sub>it</sub> − 1)²<br>E(x) = L(x) + λ C(x), &nbsp; λ = 2 max<sub>i,j</sub> d<sub>ij</sub>.</div>
+        <p>L’hamiltonià és diagonal: <var>H<sub>C</sub></var> = ∑<sub>x</sub> E(x)|x⟩⟨x|. Sobre rutes vàlides, l’energia coincideix amb la longitud. Hem comprovat les 512 cadenes de cada instància: cap invàlida té menys energia que l’òptim. És una verificació d’aquests casos, no una prova general de la penalització.</p>
+        <p class="source">Implementació: <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison/blob/main/src/cost.py">src/cost.py</a>.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="section" id="qaoa" aria-labelledby="qaoa-title">
+    <div class="column"><h2 id="qaoa-title">QAOA: fases, interferència i un bucle clàssic</h2>
+      <p>QAOA és un algorisme variacional. Preparem una superposició, alternem operacions de cost i de mescla i ajustem els seus angles amb un optimitzador clàssic. L’objectiu és que mesurar el circuit doni bones rutes amb més probabilitat.</p>
+      <p>El cost canvia la <em>fase</em> de cada amplitud segons la seva energia. Tot sol, no canvia cap probabilitat. La mescla combina amplituds i converteix les diferències de fase en interferència: algunes sortides guanyen pes i altres en perden.</p>
+    </div>
+    <figure class="figure"><div class="figure-stage">
+      <div class="circuit-flow" aria-label="Preparació, operació de cost, mescla, energia i optimització clàssica">
+        <div class="flow-block prep"><span>Preparació</span><strong>|ψ₀⟩</strong><small>Estat inicial</small></div>
+        <div class="layer-pair"><span class="layer-label">Una capa · repetir p vegades</span><div class="flow-block cost"><span>Cost</span><strong>U<sub>C</sub>(γ)</strong><small>Canvia les fases</small></div><div class="flow-block mixer"><span>Mescla</span><strong>U<sub>M</sub>(β)</strong><small>Crea interferència</small></div></div>
+        <div class="flow-block measure"><span>Avaluació</span><strong>⟨H<sub>C</sub>⟩</strong><small>Energia mitjana</small></div>
+      </div>
+      <div class="optimizer-loop"><span>COBYLA</span> proposa nous angles (γ, β) a partir de l’energia. Cada avaluació prepara i executa de nou tot el circuit.</div>
+    </div><figcaption>No mesurem ni reiniciem l’estat entre capes. En el projecte calculem l’energia exactament amb el vector d’estat; en maquinari caldria estimar-la amb mesures. <var>p</var> capes impliquen 2<var>p</var> angles.</figcaption></figure>
+    <div class="column after-figure"><details><summary>Escriure una capa en notació quàntica</summary><div class="detail-body">
+      <div class="equation">|ψ<sub>k</sub>⟩ = U<sub>M</sub>(β<sub>k</sub>) U<sub>C</sub>(γ<sub>k</sub>) |ψ<sub>k−1</sub>⟩<br>U<sub>C</sub>(γ) = e<sup>−iγH<sub>C</sub></sup>, &nbsp; a′<sub>x</sub> = a<sub>x</sub>e<sup>−iγE(x)</sup>.</div>
+      <p>La regla de Born dona P(x) = |a<sub>x</sub>|². Com que el factor de fase té mòdul 1, |a′<sub>x</sub>|² = |a<sub>x</sub>|². El canvi de probabilitats apareix quan el mesclador combina aquestes amplituds complexes.</p>
+      <p>COBYLA minimitza F(γ, β) = ⟨ψ|H<sub>C</sub>|ψ⟩ = ∑<sub>x</sub> P(x)E(x). No rep la probabilitat d’òptim com a objectiu: baixar l’energia no exigeix que P(òptima) pugi a cada pas.</p>
+    </div></details></div>
+  </section>
+
+  <section class="section" id="mescladors" aria-labelledby="mescladors-title">
+    <div class="column"><h2 id="mescladors-title">El mesclador decideix quines configuracions es comuniquen</h2>
+      <p>En XY, l’excitació es mou entre posicions d’una mateixa fila. Cada ciutat continua apareixent una vegada, però dues ciutats poden acabar ocupant la mateixa posició. Row-Swap intercanvia files senceres: si partim d’una matriu de permutació, continuem tenint una ruta vàlida.</p>
+    </div>
+    <figure class="figure"><div class="figure-stage">
+      <div class="mixer-grid">
+        <div class="mixer-example"><h3 class="xy">XY per files</h3><p class="small">Un intercanvi de posicions dins d’una fila</p><div id="xy-matrix"></div><button id="xy-swap" class="button" type="button">Aplica l’intercanvi XY</button><p id="xy-status" class="small status" role="status"></p><p class="small muted">Estat inicial: |W₃⟩ ⊗ |W₃⟩ ⊗ |W₃⟩.<br>27 configuracions, de les quals 6 són vàlides.</p></div>
+        <div class="mixer-example"><h3 class="rs">Row-Swap</h3><p class="small">Un intercanvi de dues files completes</p><div id="rs-matrix"></div><button id="rs-swap" class="button" type="button">Aplica l’intercanvi de files</button><p id="rs-status" class="small status" role="status"></p><p class="small muted">Estat inicial: superposició uniforme de rutes.<br>6 configuracions, totes vàlides.</p></div>
+      </div>
+    </div><figcaption>Esquema d’una sola operació elemental amb β = π/2, sobre una cadena concreta; ometem la fase global. Per a angles intermedis, el circuit crea una superposició. Una capa real aplica totes les parelles en un ordre fix.</figcaption></figure>
+    <div class="column after-figure">
+      <p class="callout">La validesa inicial ja és diferent: <strong>22,22% per a XY i 100% per a Row-Swap</strong>. El resultat compara l’estat inicial, el mesclador i l’ajust dels angles conjuntament; no aïlla només l’efecte del mesclador.</p>
+      <details><summary>Les rotacions que implementem</summary><div class="detail-body">
+        <h3>XY</h3><div class="equation">U<sub>ab</sub><sup>XY</sup>(β) = e<sup>−iβ(X<sub>a</sub>X<sub>b</sub> + Y<sub>a</sub>Y<sub>b</sub>)/2</sup><br>|10⟩ ↦ cos β |10⟩ − i sin β |01⟩.</div>
+        <p>Les parelles 10 i 01 intercanvien amplitud; 00 i 11 no canvien. Apliquem totes les parelles de posicions de cada fila en ordre lexicogràfic. A Qiskit, cada parella es construeix amb R<sub>XX</sub>(β) i R<sub>YY</sub>(β).</p>
+        <h3>Row-Swap</h3><div class="equation">U<sub>ab</sub><sup>RS</sup>(β) = e<sup>−iβS<sub>ab</sub></sup> = cos β I − i sin β S<sub>ab</sub>, &nbsp; S<sub>ab</sub>² = I.</div>
+        <p><var>S<sub>ab</sub></var> intercanvia dues files senceres. Apliquem les parelles (1, 2), (1, 3), (2, 3) en aquest ordre. És un producte ordenat de rotacions, no una única exponencial de la suma ni un producte d’intercanvis parcials de qubits.</p>
+        <p>El circuit Row-Swap utilitza nou qubits de dades i un auxiliar que retorna a zero. La preparació de la superposició de permutacions és genèrica: una part important del cost de portes prové d’aquí.</p>
+        <p class="source">Codi: <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison/blob/main/src/xy.py">XY</a>, <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison/blob/main/src/row_swap.py">Row-Swap</a> i <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison/blob/main/src/qiskit_circuits.py">circuits Qiskit</a>.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="section" id="laboratori" aria-labelledby="laboratori-title">
+    <div class="column"><h2 id="laboratori-title">Toca els angles. Observa la distribució.</h2>
+      <p>Aquest laboratori simula <strong>una capa real de nou qubits</strong> al navegador amb les mateixes operacions que el codi Python. Mou els angles, compara mescladors o carrega els angles desats per a una capa. No torna a executar COBYLA.</p>
+      <p>Prova β = 0: el cost introdueix fases però, sense mescla efectiva, les probabilitats es mantenen. Després mou β. Amb Row-Swap, les rutes invàlides continuen tenint probabilitat zero per a qualsevol parella d’angles.</p>
+    </div>
+    <figure class="figure"><div class="figure-stage lab">
+      <div class="controls"><label>Instància <select id="lab-seed" data-seeds></select></label><fieldset class="choice-group"><legend>Mesclador</legend><label><input type="radio" name="lab-mixer" value="XY" checked> XY</label><label><input type="radio" name="lab-mixer" value="Row-Swap"> Row-Swap</label></fieldset><button id="lab-best" class="button" type="button">Carrega els angles desats</button></div>
+      <div class="lab-layout"><div class="lab-sliders">
+        <label for="gamma">Angle de cost γ <output id="gamma-value" for="gamma">0,70 rad</output></label><input id="gamma" type="range" min="0" max="6.283185307179586" step="0.001" value="0.7">
+        <label for="beta">Angle de mescla β <output id="beta-value" for="beta">0,40 rad</output></label><input id="beta" type="range" min="0" max="6.283185307179586" step="0.001" value="0.4">
+        <p class="small muted">De 0 a 2π radians. Aquesta és la finestra d’angles de l’experiment; γ no té, en general, període 2π.</p><button id="lab-reset" class="button" type="button">Posa els angles a zero</button>
+      </div><div><div id="lab-bars"></div><div id="lab-metrics" class="lab-metrics" aria-live="polite"></div></div></div>
+      <p class="small muted" id="lab-note" role="status">Exploració manual; els resultats principals són els dels experiments desats.</p>
+    </div><figcaption>Càlcul exacte de 512 amplituds complexes, sense soroll ni mostreig finit. Les sis rutes vàlides es mostren separades; la resta s’agrupen com a «Invàlides». Les rutes inverses tenen el mateix cost, però les seves probabilitats poden ser diferents.</figcaption></figure>
+  </section>
+
+  <section class="section" id="protocol" aria-labelledby="protocol-title">
+    <div class="column"><h2 id="protocol-title">Una comparació amb un protocol comú</h2>
+      <p>Generem deu instàncies de quatre ciutats amb les llavors 11, 22, …, 110. Per a cada mesclador i profunditat executem quatre cerques amb COBYLA, amb un màxim de 300 avaluacions cadascuna. Els dos mescladors comparteixen els angles inicials a igual nombre de capes.</p>
+      <p>Conservem el candidat factible de <strong>menor energia</strong> entre totes les cerques i l’estat inicial. Una i dues capes s’optimitzen independentment. El límit de 1.200 avaluacions és igual; el consum real pot ser diferent.</p>
+      <dl class="definitions"><dt>P(vàlida)</dt><dd>Probabilitat de mesurar una cadena que compleix totes dues restriccions.</dd><dt>P(òptima)</dt><dd>Probabilitat d’obtenir qualsevol ruta de longitud òptima, comptant les dues orientacions. És per mesura, sense condicionar a validesa.</dd><dt>Gap vàlid</dt><dd>Excés relatiu de longitud mitjana entre les sortides vàlides: ⟨L⟩<sub>vàlides</sub>/L<sub>*</sub> − 1. No inclou les penalitzacions de sortides invàlides.</dd></dl>
+      <details><summary>Paràmetres i validació</summary><div class="detail-body"><p>COBYLA: <code>rhobeg=0.1</code>, <code>tol=10⁻⁶</code>, angles dins [0, 2π] i llavor d’angles <code>Random(11+p)</code>. La tolerància no és un llindar directe de probabilitat òptima.</p><p>Els circuits Qiskit es compilen a la base U/CX, nivell d’optimització 1, llavor 11 i connectivitat completa, sense encaminament físic. Es validen contra el simulador propi: les energies i probabilitats dels 80 circuits amb angles optimitzats concorden amb tolerància 10⁻⁸.</p><p>Entorn dels experiments: NumPy 1.26.4 i SciPy 1.13.1. Entorn dels circuits: Qiskit 2.6.2, NumPy 2.1.3 i SciPy 1.15.3. Canviar SciPy pot canviar la trajectòria de COBYLA.</p></div></details>
+    </div>
+  </section>
+
+  <section class="section" id="resultats" aria-labelledby="resultats-title">
+    <div class="column"><h2 id="resultats-title">Row-Swap concentra més probabilitat en l’òptim</h2><p>Amb dues capes, P(òptima) arriba al <strong>92,07% de mitjana amb Row-Swap</strong>, davant del 17,73% d’XY. La diferència apareix en cadascuna de les deu instàncies, tant amb una capa com amb dues.</p><p>La mitjana amaga variabilitat. Explora cada instància i canvia de mètrica: aconseguir rutes vàlides, aconseguir l’òptim i reduir el gap són preguntes diferents.</p></div>
+    <figure class="figure"><div class="figure-stage">
+      <div class="controls"><label>Capes <select id="result-layers"><option value="1">p = 1</option><option value="2" selected>p = 2</option></select></label><label>Mètrica <select id="result-metric"><option value="p_opt">P(òptima)</option><option value="p_valid">P(vàlida)</option><option value="valid_relative_gap">Gap vàlid</option></select></label></div>
+      <div class="legend"><span class="xy"><i class="swatch xy-fill"></i>XY</span><span class="rs"><i class="swatch rs-fill"></i>Row-Swap</span></div>
+      <div id="instances-chart" class="chart-host"></div><p id="instances-readout" class="chart-readout" role="status">Selecciona un punt per veure’n el valor.</p>
+      <details><summary>Valors exactes del gràfic</summary><div id="instances-table" class="table-scroll" tabindex="0" role="region" aria-label="Resultats per instància"></div></details>
+    </div><figcaption>Cada llavor identifica una instància independent: no és una variable física contínua. Els punts representen probabilitats ideals o gaps dels angles seleccionats per energia, no taxes de convergència de l’optimitzador.</figcaption></figure>
+    <div class="column after-figure">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Mitjanes de la comparació principal"><table><caption>Mitjanes sobre les deu instàncies</caption><thead><tr><th scope="col">Configuració</th><th scope="col">P(vàlida)</th><th scope="col">P(òptima)</th><th scope="col">Gap vàlid</th></tr></thead><tbody>
+      <tr><th scope="row">XY · p = 1</th><td>31,04%</td><td>9,27%</td><td>11,64%</td></tr><tr><th scope="row">XY · p = 2</th><td>55,39%</td><td>17,73%</td><td>9,61%</td></tr><tr><th scope="row">Row-Swap · p = 1</th><td>100%</td><td>62,67%</td><td>1,64%</td></tr><tr><th scope="row">Row-Swap · p = 2</th><td>100%</td><td><strong>92,07%</strong></td><td>0,18%</td></tr>
+      </tbody></table></div>
+      <p>Passar d’una a dues capes redueix l’energia en les deu instàncies, però P(òptima) només millora en nou de les deu per a XY. És un exemple concret que energia i probabilitat d’òptim no són el mateix objectiu.</p>
+      <p class="source">Font: <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison/blob/main/results/experiments_10_instances.md">taules de la comparació principal</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="recursos" aria-labelledby="recursos-title">
+    <div class="column"><h2 id="recursos-title">Una bona distribució també té un cost</h2><p>Una capa no costa el mateix per a tots dos mescladors. Comptem les portes CX del circuit final, <strong>inclosa la preparació de l’estat</strong>. XY amb dues capes necessita 204 CX; Row-Swap, entre 814 i 874.</p><p>Per comparar a costos més propers, ampliem XY fins a 3, 5, 7 i 9 capes, mantenint el pressupost clàssic. La probabilitat òptima mitjana puja fins al 34,26% amb nou capes, però no tanca la diferència observada.</p></div>
+    <figure class="figure"><div class="figure-stage"><div class="figure-heading"><h3>Qualitat ideal respecte de portes CX</h3><label class="checkbox"><input type="checkbox" id="show-deeper" checked> Inclou XY amb més capes</label></div><div class="legend"><span class="xy"><i class="swatch xy-fill"></i>XY</span><span class="rs"><i class="swatch rs-fill"></i>Row-Swap</span></div><div id="resources-chart" class="chart-host"></div><p id="resources-readout" class="chart-readout" role="status">Selecciona un punt per consultar la qualitat i el rang de CX.</p></div><figcaption>Punts: mitjanes sobre deu instàncies. Segments horitzontals: mínim i màxim de CX, que poden variar amb els angles. Més amunt és millor qualitat ideal; més a l’esquerra és menys CX. Base U/CX, nivell 1 i connectivitat completa.</figcaption></figure>
+    <div class="column after-figure"><div class="table-scroll" tabindex="0" role="region" aria-label="Qualitat i recursos de totes les configuracions"><table><caption>Ampliació de XY i referències Row-Swap</caption><thead><tr><th scope="col">Configuració</th><th scope="col">P(òptima)</th><th scope="col">CX totals</th><th scope="col">Profunditat</th></tr></thead><tbody>
+      <tr><th scope="row">XY · p = 1</th><td>9,27%</td><td>108</td><td>93</td></tr><tr><th scope="row">XY · p = 2</th><td>17,73%</td><td>204</td><td>161</td></tr><tr><th scope="row">XY · p = 3</th><td>20,72%</td><td>300</td><td>229</td></tr><tr><th scope="row">XY · p = 5</th><td>25,16%</td><td>432–492</td><td>321–365</td></tr><tr><th scope="row">XY · p = 7</th><td>28,08%</td><td>624–684</td><td>457–501</td></tr><tr><th scope="row">XY · p = 9</th><td>34,26%</td><td>840–876</td><td>605–637</td></tr><tr><th scope="row">Row-Swap · p = 1</th><td>62,67%</td><td>688</td><td>1.209</td></tr><tr><th scope="row">Row-Swap · p = 2</th><td>92,07%</td><td>814–874</td><td>1.356–1.422</td></tr>
+    </tbody></table></div><p>Row-Swap amb una capa supera XY amb set capes en les deu instàncies, amb costos CX propers. També supera XY amb nou capes amb menys CX, encara que amb més profunditat de circuit. «Millor» depèn de quin recurs ens interessa.</p>
+    <details><summary>Per què la preparació importa tant?</summary><div class="detail-body"><p>Preparar l’estat inicial costa 12 CX per a XY i 502 per a Row-Swap en aquesta implementació. La preparació genèrica de permutacions explica una part important del cost. Una preparació especialitzada podria canviar la comparació.</p><p>Amb dos nivells de QAOA, els angles de Row-Swap a la llavor 110 tenen γ₂ = 0; el compilador simplifica el circuit a 814 CX. Els recursos depenen dels angles i de la compilació, no només de <var>p</var>.</p><p>Les capes QAOA i la profunditat de portes són magnituds diferents. Comptem un circuit final, no el cost de totes les avaluacions de COBYLA ni les mesures necessàries per estimar l’energia. Menys CX no implica, per si sol, menys temps real o millor comportament amb soroll.</p></div></details>
+    <p class="source">Fonts: <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison/blob/main/results/quality_resources.md">qualitat i recursos</a> i <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison/blob/main/results/xy_deeper_summary.md">XY amb més capes</a>.</p></div>
+  </section>
+
+  <section class="section" id="pressupost" aria-labelledby="pressupost-title">
+    <div class="column"><h2 id="pressupost-title">I si deixem més temps a l’optimitzador?</h2><p>En una i dues capes, bona part de la qualitat arriba aviat. Amb 50 avaluacions per inici, Row-Swap amb dues capes ja obté un 90,18% de probabilitat òptima mitjana. Amb 300 arriba al 92,07%.</p><p>Per a cada límit disponible recuperem el millor candidat per energia dels quatre inicis. No són punts d’una sola trajectòria: si una cerca s’atura abans, conservem el resultat sense inventar avaluacions addicionals.</p></div>
+    <figure class="figure"><div class="figure-stage"><div class="controls"><label>Capes <select id="budget-layers"><option value="1">p = 1</option><option value="2" selected>p = 2</option></select></label><label>Mètrica <select id="budget-metric"><option value="p_opt">P(òptima)</option><option value="energy_excess">Excés d’energia F/L* − 1</option></select></label></div><div class="legend"><span class="xy"><i class="swatch xy-fill"></i>XY</span><span class="rs"><i class="swatch rs-fill"></i>Row-Swap</span></div><div id="budget-chart" class="chart-host"></div><p id="budget-readout" class="chart-readout" role="status">Selecciona un punt per consultar el límit i el consum real.</p><details><summary>Valors exactes del gràfic</summary><div id="budget-table" class="table-scroll" tabindex="0" role="region" aria-label="Resultats per pressupost"></div></details></div><figcaption>Mitjanes sobre deu instàncies. Eix horitzontal: màxim d’avaluacions <em>per inici</em>; el màxim total és quatre vegades aquest nombre. Escales lineals. L’excés d’energia inclou penalitzacions i no és el gap vàlid.</figcaption></figure>
+    <div class="column after-figure"><h3>La comprovació amb XY profund</h3><p>Repetim XY amb set capes a les llavors 11, 22 i 33 i ampliem el màxim de 300 a 1.000 avaluacions per inici. P(òptima) mitjana passa del 29,79% al 31,30%: <strong>+1,51 punts percentuals</strong> amb 3,33 vegades més pressupost disponible.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Comprovació del pressupost XY"><table><caption>XY · p = 7 · només tres instàncies</caption><thead><tr><th scope="col">Límit per inici</th><th scope="col">P(òptima)</th><th scope="col">F/L* − 1</th></tr></thead><tbody><tr><th scope="row">300</th><td>29,79%</td><td>41,79%</td></tr><tr><th scope="row">500</th><td>30,00%</td><td>41,15%</td></tr><tr><th scope="row">750</th><td>30,48%</td><td>40,62%</td></tr><tr><th scope="row">1.000</th><td>31,30%</td><td>40,16%</td></tr></tbody></table></div><p>És una millora modesta en aquests inicis, però cap de les dotze cerques declara convergència. No podem donar per esgotada l’optimització ni interpretar el resultat com un límit teòric d’XY. Aquesta comprovació de tres instàncies no substitueix la comparació principal de deu.</p><p class="source">Fonts: <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison/blob/main/results/convergence_summary.md">pressupost inicial</a> i <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison/blob/main/results/xy_budget_summary.md">comprovació d’XY profund</a>.</p></div>
+  </section>
+
+  <section class="section" id="limits" aria-labelledby="limits-title">
+    <div class="column"><h2 id="limits-title">Què hem après, i què no hem demostrat</h2><p>En aquestes instàncies i amb aquest protocol, Row-Swap és la configuració amb més probabilitat òptima ideal. XY costa menys per capa i millora quan l’ampliem, però no elimina la diferència observada. La preparació de l’estat i l’ajust dels angles són part essencial de la comparació.</p>
+    <dl class="limitations"><dt>Comparem configuracions completes.</dt><dd>Els estats inicials són diferents. No atribuïm tota la diferència exclusivament al mesclador.</dd><dt>Quatre ciutats no demostren escalabilitat.</dt><dd>Les deu instàncies i un conjunt fix de quatre inicis per profunditat no cobreixen altres mides, distribucions o inicialitzacions.</dd><dt>La simulació és ideal.</dt><dd>No hi ha soroll, dispositiu físic, encaminament ni mesures finites. Els recomptes de portes no prediuen, per si sols, el rendiment experimental.</dd><dt>L’optimització no està resolta globalment.</dt><dd>Més capes introdueixen més angles. Esgotar el pressupost no prova un límit del mesclador; obtenir bona qualitat tampoc implica que COBYLA hagi convergit.</dd><dt>No hem demostrat avantatge quàntic.</dt><dd>L’enumeració clàssica de sis rutes ja retorna l’òptim exacte. No hem comparat temps totals equivalents amb resolutors clàssics. El 92,07% és una probabilitat per mesura després d’ajustar angles, no una acceleració.</dd></dl>
+    <p>Una continuació natural seria estudiar altres inicis, preparacions més eficients, més ciutats i soroll, i comparar el temps complet amb mètodes clàssics. El resultat actual és una evidència reproduïble sobre el compromís entre restriccions, qualitat ideal i recursos.</p></div>
+  </section>
+
+  <section class="section" id="reproduccio" aria-labelledby="reproduccio-title"><div class="column"><h2 id="reproduccio-title">Del gràfic al codi</h2><p>Els gràfics d’aquesta web llegeixen una còpia derivada dels JSON del projecte. El laboratori recalcula vectors d’estat; la resta d’interaccions consulta o representa experiments ja desats. No hi ha dades sintètiques presentades com a resultats.</p><div class="resource-list"><a href="informe/informe.pdf"><strong>Llegeix l’informe complet</strong><span>Formulació, metodologia, resultats i annexos en PDF.</span></a><a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison"><strong>Explora el repositori</strong><span>Codi Python, experiments, dades originals i instruccions.</span></a><a href="site/results.json" download><strong>Descarrega les dades de la web</strong><span>80 configuracions, coordenades, angles i recursos en JSON.</span></a></div><details><summary>Regenerar la web a partir dels resultats</summary><div class="detail-body"><p>Des de l’arrel del repositori, amb Node.js instal·lat:</p><pre><code>node scripts/build_web_data.mjs
+node scripts/check_web.mjs</code></pre><p>Aquestes ordres actualitzen les dades interactives i comproven el simulador i els enllaços locals. No repeteixen COBYLA. Si canvien els experiments, cal revisar també les conclusions i les taules editorials; el comprovador avisa si les mitjanes principals han canviat.</p></div></details>
+    <h3>Per aprofundir</h3><ul class="references"><li>Farhi, Goldstone i Gutmann. <a href="https://arxiv.org/abs/1411.4028">A Quantum Approximate Optimization Algorithm</a> (2014).</li><li>Hadfield et al. <a href="https://doi.org/10.3390/a12020034">From the Quantum Approximate Optimization Algorithm to a Quantum Alternating Operator Ansatz</a> (2019).</li><li>La metodologia detallada i les referències addicionals són a l’<a href="informe/informe.pdf">informe del projecte</a>.</li></ul></div></section>
+  <noscript><div class="column callout">Els textos, les taules i l’informe es poden llegir sense JavaScript. Activa’l per utilitzar el mapa, el laboratori i els gràfics interactius. També pots descarregar les <a href="site/results.json">dades en JSON</a>.</div></noscript>
+</main>
+<footer><div class="column"><p>Joan Serra Ortega · QAOA per al TSP · 2026</p><p>Composició i llenguatge visual inspirats en <a href="https://mserra0.github.io/boa-context-compression/">Boa</a>. Textos, diagrames i interaccions adaptats a aquest projecte.</p><p><a href="#inici">Torna a l’inici</a> · <a href="https://github.com/joan-ss/qaoa-tsp-mixer-comparison">Repositori a GitHub</a></p></div></footer>
+</body>
+</html>

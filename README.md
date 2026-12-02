@@ -6,6 +6,8 @@ Les instàncies principals tenen quatre ciutats amb distàncies euclidianes. Es 
 
 ## Per on començar
 
+- [Web interactiva del projecte](docs/index.html): explicació visual en català, resultats explorables i laboratori de QAOA. Obre aquest HTML al navegador per veure-la localment.
+- [Publicar la web a GitHub Pages](docs/PUBLICAR_WEB.md): instruccions per activar-la al repositori existent.
 - [Informe final en PDF](docs/informe/informe.pdf): formulació, metodologia, resultats i limitacions.
 - [Conclusions acumulades](docs/CONCLUSIONS.md): interpretació dels experiments.
 - [Guia dels fitxers](GUIA_FITXERS.md): descripció dels fitxers i carpetes. És un inventari d’una revisió anterior i pot conservar noms que s’han arxivat després.
