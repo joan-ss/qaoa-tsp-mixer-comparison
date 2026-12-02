@@ -1,4 +1,4 @@
-# Miniprojecte QAOA–TSP: XY i Row-Swap
+# Projecte QAOA–TSP: XY i Row-Swap
 
 Comparació de dues configuracions de QAOA per resoldre el problema del viatjant de comerç (TSP): mesclador XY per files i mesclador Row-Swap. Estudiem la qualitat ideal de les solucions, el pressupost d’optimització clàssica i els recursos dels circuits.
 
