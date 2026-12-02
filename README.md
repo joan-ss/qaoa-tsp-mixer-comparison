@@ -127,4 +127,4 @@ Aquests resultats corresponen a instàncies petites, simulació ideal i un proto
 
 ## Informe
 
-L’informe actual és a `docs/informe/informe.pdf`. Per modificar-lo, edita `docs/informe/informe.tex` i conserva la subcarpeta `figures/`. Es pot compilar amb LaTeX localment o pujar el contingut de `docs/informe/` a Overleaf; les instruccions són al README d’aquella carpeta.
+L’informe actual és a `docs/informe/informe.pdf`. Es pot compilar amb LaTeX localment o pujar el contingut de `docs/informe/` a Overleaf; les instruccions són al README d’aquella carpeta.
