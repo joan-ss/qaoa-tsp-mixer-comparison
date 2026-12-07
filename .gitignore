@@ -5,7 +5,7 @@ venv/
 env/
 .qiskit_deps/
 .pip_tmp/
-
+explicacio/
 # Fitxers temporals Python i notebooks
 __pycache__/
 *.py[cod]
