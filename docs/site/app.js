@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const data = window.QAOA_DATA, sim = window.QaoaLab;
+  const motion = window.QaoaMotion;
   const $ = id => document.getElementById(id);
   const fmt = (v, digits=2) => v.toLocaleString('ca-ES', {minimumFractionDigits:digits, maximumFractionDigits:digits});
   const pct = v => fmt(v*100) + '%';
@@ -21,6 +22,7 @@
   function routeMatrix(route) {return [1,2,3].map(city => route.slice(1).map(c => +(c===city)));}
   let routeIndex=0;
   function drawRoute() {
+    const previousMatrix = motion?.captureMatrix($('route-matrix'));
     const p=getProblem($('route-seed').value), coords=instance($('route-seed').value).coordinates;
     const r=p.routes[routeIndex], w=500, h=370, padding=55;
     const xs=coords.map(c=>c[0]), ys=coords.map(c=>c[1]);
@@ -37,6 +39,8 @@
     });
     $('route-map').innerHTML=markup+'</svg>';
     $('route-matrix').innerHTML=matrix(routeMatrix(r.route));
+    motion?.route($('route-map'));
+    motion?.matrix($('route-matrix'), previousMatrix);
     $('route-order').textContent=[...r.route,0].join(' · ');
     const gap=r.cost/p.optimum-1;
     $('route-distance').textContent=`Longitud ${fmt(r.cost,4)} · ${gap<1e-10?'Ruta òptima':fmt(gap*100)+'% per sobre de l’òptim'}`;
@@ -48,8 +52,12 @@
 
   let xyMoved=false, rsMoved=false;
   function drawMixers() {
+    const previousXY = motion?.captureMatrix($('xy-matrix'));
+    const previousRS = motion?.captureMatrix($('rs-matrix'), 'column');
     $('xy-matrix').innerHTML=matrix(xyMoved?[[0,1,0],[0,1,0],[0,0,1]]:[[1,0,0],[0,1,0],[0,0,1]],'xy-matrix');
     $('rs-matrix').innerHTML=matrix(rsMoved?[[0,1,0],[1,0,0],[0,0,1]]:[[1,0,0],[0,1,0],[0,0,1]]);
+    motion?.matrix($('xy-matrix'), previousXY);
+    motion?.matrix($('rs-matrix'), previousRS, 'column');
     $('xy-status').textContent=xyMoved?'Invàlida: dues ciutats a la posició 2; cap a la posició 1.':'Vàlida: un 1 a cada fila i a cada columna.';
     $('rs-status').textContent=rsMoved?'Vàlida: hem intercanviat les ciutats 1 i 2.':'Vàlida: un 1 a cada fila i a cada columna.';
   }
@@ -60,6 +68,7 @@
   let exactAngles=null;
   function labMixer(){return document.querySelector('input[name="lab-mixer"]:checked').value;}
   function drawLab() {
+    const previousBars = motion?.captureBars($('lab-bars'));
     const mixer=labMixer(), p=getProblem($('lab-seed').value);
     const angles=exactAngles || [Number($('gamma').value),Number($('beta').value)];
     $('gamma-value').textContent=fmt(angles[0],3)+' rad';$('beta-value').textContent=fmt(angles[1],3)+' rad';
@@ -68,6 +77,7 @@
     rows.push({name:'Invàlides',value:clamp(1-result.p_valid),invalid:true});
     $('lab-bars').innerHTML='<p class="small muted" style="margin-bottom:1rem">Probabilitat per sortida · rutes òptimes en negreta</p>'+rows.map(r=>`<div class="lab-prob-row ${r.optimal?'is-optimal':''}"><span class="route-name">${r.name}${r.optimal?' *':''}</span><div class="lab-prob-track"><span style="width:${100*clamp(r.value)}%;background:${r.invalid?'#aaa9a4':colors[mixer]}"></span></div><strong>${pct(r.value)}</strong></div>`).join('');
     $('lab-metrics').innerHTML=`<span>P(vàlida)<strong>${pct(result.p_valid)}</strong></span><span>P(òptima)<strong>${pct(result.p_opt)}</strong></span><span>Energia F<strong>${fmt(result.energy,4)}</strong></span>`;
+    motion?.bars($('lab-bars'), previousBars);
     $('lab-note').textContent=`${exactAngles?'Angles desats de l’experiment p = 1.':'Exploració manual amb una capa.'} Estat inicial: P(vàlida) = ${pct(initial.p_valid)}, P(òptima) = ${pct(initial.p_opt)}. La taula principal no canvia.`;
   }
   ['gamma','beta'].forEach(id=>$(id).addEventListener('input',()=>{exactAngles=null;drawLab();}));
@@ -93,6 +103,7 @@
     return `<g class="chart-point" tabindex="0" role="button" aria-label="${esc(label)}" data-label="${esc(label)}"><title>${esc(label)}</title><circle class="hit" cx="${x}" cy="${y}" r="17"/>${dot}${extra}</g>`;
   }
   function wireChart(host,readout) {
+    motion?.chart($(host));
     $(host).querySelectorAll('[data-label]').forEach(p=>{
       const show=()=>{$(readout).textContent=p.dataset.label;};
       p.addEventListener('pointerenter',show);p.addEventListener('focus',show);p.addEventListener('click',show);
