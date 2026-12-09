@@ -6,6 +6,9 @@ env/
 .qiskit_deps/
 .pip_tmp/
 explicacio/
+# Fitxers temporals de generacio i revisio
+/tmp/
+
 # Fitxers temporals Python i notebooks
 __pycache__/
 *.py[cod]
