@@ -1,4 +1,4 @@
-<img align="right" src="docs/site/qml-cvc-logo.png" alt="Quantum Machine Learning · Computer Vision Center" width="150">
+<img align="right" src="docs/site/qml-cvc-logo-rounded.svg" alt="Quantum Machine Learning · Computer Vision Center" width="150">
 
 # Projecte QAOA–TSP: XY i Row-Swap
 
