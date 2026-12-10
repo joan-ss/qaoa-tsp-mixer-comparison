@@ -200,7 +200,7 @@ Els `.md` són textos llegibles; els `.py` són programes; els `.json` guarden d
 
 S’han documentat 79 fitxers. No es llisten els fitxers interns de Git ni les memòries cau de Python.
 
-A la carpeta actual no hi ha `experiments/summarize_experiments.py`, tot i que `docs/EXPERIMENTS_README.md` l’esmenta. Les taules de les deu instàncies sí que estan desades a `results/`. Tampoc no hi ha el generador `visualize_instances.py`: la imatge `10instancies` no és aquest programa.
+El programa `experiments/summarize_experiments.py`, recuperat després de la revisió inicial d’aquesta guia, permet regenerar les taules de les deu instàncies a partir dels JSON desats, sense repetir l’optimització. Genera un JSON combinat, un resum Markdown i una gràfica PNG; l’ordre d’execució és al `README.md`, a l’apartat «Consultar i regenerar resultats». No hi ha el generador `visualize_instances.py`: la imatge `10instancies` no és aquest programa.
 
 Els fitxers `comparison_results.json` i `comparison_extended.json` són els dos orígens del conjunt combinat `experiments_10_instances.json`; no són tres experiments completament independents.
 
