@@ -1,8 +1,8 @@
+<img align="right" src="docs/site/qml-cvc-logo.png" alt="Quantum Machine Learning · Computer Vision Center" width="150">
+
 # Projecte QAOA–TSP: XY i Row-Swap
 
-<img src="docs/site/qml-cvc-logo.png" alt="QML · Computer Vision Center" width="280">
-
-Projecte desenvolupat en el marc del grup de recerca **Quantum Machine Learning (QML)** del **Computer Vision Center (CVC)**.
+<sub>Projecte dins del grup Quantum Machine Learning · Computer Vision Center</sub>
 
 Comparació de dues configuracions de QAOA per resoldre el problema del viatjant de comerç (TSP): mesclador XY per files i mesclador Row-Swap. Estudiem la qualitat ideal de les solucions, el pressupost d’optimització clàssica i els recursos dels circuits.
 

@@ -19,6 +19,6 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{body{font-size:11pt}.masthead{padding-top:0}.section{padding-top:2rem}.controls,.lab,.contents,.skip-link{display:none}details:not([open]){display:none}.figure{break-inside:avoid}.chart-host{overflow:visible}.chart-host svg{min-width:0}a{color:inherit}.column,.figure{max-width:100%}footer{font-size:9pt}}
 /* Research group affiliation in the project header. */
-.affiliation{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem;font:.875rem/1.5 var(--sans);color:var(--muted)}
-.affiliation img{display:block;width:200px;height:auto;flex-shrink:0}
-.affiliation p{flex:1 1 240px}
+.masthead-branding{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.masthead-branding .mark{flex-shrink:0}
+.research-logo{display:block;width:clamp(110px,22vw,160px);height:auto}
